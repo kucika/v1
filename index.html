@@ -45,27 +45,21 @@
   </style>
 </head>
 <body>
-  <!-- Canvas для звёзд -->
-  <canvas id="stars-canvas"></canvas>
-  
   <!-- Твоя кнопка входа -->
   <a href="main.html" class="lily-btn" title="Войти"></a>
-
- <canvas id="stars-canvas"></canvas>
+<canvas id="stars-canvas"></canvas>
 
 <script>
   const canvas = document.getElementById('stars-canvas');
   const ctx = canvas.getContext('2d');
-  let width, height, cx, cy;
 
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    cx = width / 2;
-    cy = height / 2;
+  let width, height, cx, cy, dpr;
+  let stars = [];
+
+  // Количество звёзд — от площади экрана, с разумными границами
+  function starCount() {
+    return Math.floor(Math.min(400, Math.max(120, (width * height) / 2500)));
   }
-  window.addEventListener('resize', resize);
-  resize();
 
   class Star {
     constructor() {
@@ -76,13 +70,17 @@
       this.y = Math.random() * height;
       this.vx = (Math.random() - 0.5) * 0.4;
       this.vy = (Math.random() - 0.5) * 0.4;
-      this.size = Math.random() * 2 + 0.5;
+      this.size = (Math.random() * 2 + 0.5);
       this.bright = Math.random();
+      // мерцание: фаза и скорость у каждой звезды свои
+      this.flickerPhase = Math.random() * Math.PI * 2;
+      this.flickerSpeed = 0.02 + Math.random() * 0.05;
     }
     update() {
       const dx = cx - this.x;
       const dy = cy - this.y;
-      const dist = Math.sqrt(dx*dx + dy*dy) || 1;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+
       // притяжение к центру
       const attraction = 0.0003;
       this.vx += (dx / dist) * attraction;
@@ -91,29 +89,63 @@
       this.x += this.vx;
       this.y += this.vy;
 
+      this.flickerPhase += this.flickerSpeed;
+
+      // улетела за экран — респаун
       if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
         this.reset();
       }
     }
     draw() {
-      ctx.fillStyle = `rgba(255, 255, 255, ${this.bright * 0.6 + 0.2})`;
+      const flicker = (Math.sin(this.flickerPhase) + 1) / 2; // 0..1
+      const alpha = (this.bright * 0.4 + 0.2) * flicker;
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
       ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
       ctx.fill();
     }
   }
 
-  const stars = [];
-  const count = 300;
-  for (let i=0; i<count; i++) stars.push(new Star());
+  function setup() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2); // ограничиваем, чтобы не грузить слабые телефоны
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    // физический размер холста = размер экрана * плотность пикселей
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+
+    // теперь все координаты рисуем в «масштабе dpr»
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    cx = width / 2;
+    cy = height / 2;
+
+    // пересоздаём звёзды под новый размер экрана
+    const count = starCount();
+    if (stars.length > count) {
+      stars.length = count;
+    } else {
+      while (stars.length < count) stars.push(new Star());
+    }
+  }
+
+  // resize и смена ориентации
+  window.addEventListener('resize', setup);
+  window.addEventListener('orientationchange', () => setTimeout(setup, 100));
+  setup();
 
   function animate() {
     ctx.clearRect(0, 0, width, height);
-    stars.forEach(s => { s.update(); s.draw(); });
+    stars.forEach(s => {
+      s.update();
+      s.draw();
+    });
     requestAnimationFrame(animate);
   }
   animate();
 </script>
-
 </body>
 </html>
