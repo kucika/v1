@@ -19,9 +19,13 @@ body {
   border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.18);
   transition:.35s; text-decoration:none; flex-shrink:0;
   position:relative;
-  pointer-events: auto;
+
+  /* защита от браузерных жестов */
   -webkit-user-drag: none;
   user-select: none;
+  -webkit-touch-callout: none;   /* убирает системное меню при долгом нажатии на iOS/Android */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;    /* убирает двойной тап-зум, клики работают сразу */
 }
 .btn:hover { transform:scale(1.04); }
 .btn::after {
@@ -48,8 +52,16 @@ body {
 </style>
 </head>
 <body>
-<a class="btn" id="spirit" href="spirit/index.html" data-label="Три опоры"></a>
-<a class="btn" id="psyche" href="psyche/index.html" data-label="Психология"></a>
-<a class="btn" id="finance" href="finance/index.html" data-label="Финансы"></a>
+<a class="btn" id="spirit" href="spirit/index.html" draggable="false" data-label="Три опоры"></a>
+<a class="btn" id="psyche" href="psyche/index.html" draggable="false" data-label="Психология"></a>
+<a class="btn" id="finance" href="finance/index.html" draggable="false" data-label="Финансы"></a>
+
+<script>
+// дублируем защиту на всякий случай: правый клик и перетаскивание
+document.querySelectorAll('.btn').forEach(el => {
+  el.addEventListener('dragstart', e => e.preventDefault());
+  el.addEventListener('contextmenu', e => e.preventDefault());
+});
+</script>
 </body>
 </html>
