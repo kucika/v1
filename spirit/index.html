@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Три опоры</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#f7f5f2; font-family:"Segoe UI",system-ui,sans-serif;
+  display:flex; align-items:center; justify-content:center;
+  gap:18px; padding:16px; min-height:100vh; flex-wrap:wrap;
+}
+.btn {
+  aspect-ratio:9/16; height:min(82vh, 620px); width:auto;
+  background-size:cover; background-position:center top;
+  border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.18);
+  transition:.35s; text-decoration:none;
+}
+.btn:hover { transform:scale(1.04); }
+#krishna { background-image:url('krishna-1.jpg'); }
+#buddha  { background-image:url('buddha-3.jpg'); }
+#jesus   { background-image:url('jesus-2.jpg'); }
+@media (max-width:800px) {
+  body { flex-direction:column; }
+  .btn { height:auto; width:min(68vw, 260px); }
+}
+</style>
+</head>
+<body>
+<a class="btn" id="krishna" href="krishna.html"></a>
+<a class="btn" id="buddha"  href="buddha.html"></a>
+<a class="btn" id="jesus"   href="commandments.html"></a>
+</body>
+</html>

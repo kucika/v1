@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>✝️ Заповеди и смертные грехи</title>
+<style>
+:root { --ink:#3d3228; --soft:#6b5e52; --gold:#b8956a; --glass:rgba(255,252,245,.8); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink);
+  background: url('xris.jpg') center/cover fixed;
+  min-height:100vh; padding-bottom:40px;
+}
+body::before {
+  content:""; position:fixed; inset:0; background:rgba(255,250,240,.5); z-index:0; pointer-events:none;
+}
+header, main, footer { position:relative; z-index:2; }
+header { text-align:center; padding:48px 16px 20px; }
+.logo { font-size:48px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.12)); }
+h1 { font-family:Georgia,serif; font-size:clamp(22px,5vw,36px); line-height:1.3; margin:10px auto;
+  background:linear-gradient(90deg,#8b6914,#5c4033); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.sub { color:var(--soft); font-size:15px; max-width:640px; margin:0 auto; }
+nav { position:sticky; top:0; z-index:30; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  padding:8px; background:rgba(255,252,245,.7); backdrop-filter:blur(10px); border-bottom:1px solid rgba(184,149,106,.35); }
+nav a { padding:6px 14px; border-radius:999px; text-decoration:none; color:var(--ink); font-size:13.5px; background:rgba(255,255,255,.75); }
+main { max-width:860px; margin:0 auto; padding:12px; }
+.card { background:var(--glass); backdrop-filter:blur(8px); border-radius:22px; padding:20px 18px; margin:16px 0;
+  box-shadow:0 8px 28px rgba(0,0,0,.07); border:1px solid rgba(255,255,255,.65); }
+h2 { font-family:Georgia,serif; font-size:clamp(18px,3.5vw,24px); margin-bottom:14px; color:#5c4033; }
+h3 { font-family:Georgia,serif; font-size:16px; margin:16px 0 8px; color:#8b6914; }
+ol, ul { margin-left:20px; line-height:1.65; }
+li { margin-bottom:8px; }
+.sin { background:rgba(255,245,230,.6); border-left:3px solid #b8956a; padding:10px 14px; margin:10px 0; border-radius:0 12px 12px 0; }
+footer { text-align:center; padding:24px 16px; color:var(--soft); font-size:13px; }
+@media (max-width:600px) { .card{padding:16px 14px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">✝️</div>
+  <h1>Заповеди и смертные грехи</h1>
+  <p class="sub">Древние ориентиры для внутренней устойчивости. Не правила для страха, а карта, которая помогает не терять себя.</p>
+</header>
+
+<nav>
+  <a href="#commandments">Заповеди</a>
+  <a href="#sins">Смертные грехи</a>
+</nav>
+
+<main>
+<section class="card" id="commandments">
+  <h2>Десять заповедей</h2>
+  <ol>
+    <li>Я — Господь Бог твой; пусть не будет у тебя других богов, кроме меня.</li>
+    <li>Не сотвори себе кумира и всякого подобия, не поклоняйся и не служи им.</li>
+    <li>Не приемли имя Господа Бога твоего всуе.</li>
+    <li>Помни день субботний, чтобы проводить его свято.</li>
+    <li>Почитай отца своего и мать свою, чтобы тебе хорошо было и чтобы ты долго жил на земле.</li>
+    <li>Не убий.</li>
+    <li>Не прелюбодействуй.</li>
+    <li>Не укради.</li>
+    <li>Не произноси на другого ложного свидетельства.</li>
+    <li>Не желай жены ближнего твоего, не желай дома ближнего твоего — ни всего того, что принадлежит ближнему твоему.</li>
+  </ol>
+  <p style="margin-top:14px; font-style:italic; color:#6b5e52;">Заповеди задают границы, внутри которых можно жить спокойно — по отношению к себе, к близким и к другим людям.</p>
+</section>
+
+<section class="card" id="sins">
+  <h2>Семь смертных грехов</h2>
+  <p style="margin-bottom:12px;">Это не список для самобичевания, а описание состояний, которые разрушают изнутри, если им не противостоять.</p>
+
+  <div class="sin">
+    <h3>Гнев</h3>
+    <p>Вспыльчивость, мечтания отмщения, возмущение сердца яростью, помрачение ума, крик, брань, жёсткие слова.</p>
+  </div>
+  <div class="sin">
+    <h3>Сребролюбие</h3>
+    <p>Жадность к деньгам, часто соединённая с неправильным способом обогащения. Скупость, корыстолюбие.</p>
+  </div>
+  <div class="sin">
+    <h3>Зависть и тщеславие</h3>
+    <p>Зависть, доводящая до зла ближнему. Тщеславие — желание славы и почестей, хвастовство, лесть.</p>
+  </div>
+  <div class="sin">
+    <h3>Чревоугодие</h3>
+    <p>Излишнее любление плоти, её покоя. Объедение, пьянство, привязанность к увеселениям.</p>
+  </div>
+  <div class="sin">
+    <h3>Гордость</h3>
+    <p>Презрение ближнего, предпочтение себя всем, стыд признать свои ошибки.</p>
+  </div>
+  <div class="sin">
+    <h3>Блуд</h3>
+    <p>Принятие нечистых помыслов, услаждение ими. Супружеская неверность, обман.</p>
+  </div>
+  <div class="sin">
+    <h3>Уныние и ленность</h3>
+    <p>Отчаяние, тоска, отсечение надежды. Леность к доброму делу, излишнее успокоение сном и негой.</p>
+  </div>
+
+  <p style="margin-top:16px;">Замечать эти состояния в себе — уже шаг к большей внутренней свободе. Не для того, чтобы осуждать, а чтобы не отдавать им управление жизнью.</p>
+</section>
+</main>
+
+<footer>Заповеди и смертные грехи · для внутренней опоры ✝️</footer>
+</body>
+</html>

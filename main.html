@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Три опоры</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+body {
+  background:#f7f5f2;
+  font-family:"Segoe UI",system-ui,sans-serif;
+  display:flex; align-items:center; justify-content:center;
+  gap:18px; padding:16px; min-height:100vh; flex-wrap:wrap;
+}
+.btn {
+  aspect-ratio:9/16; height:min(82vh, 620px); width:auto;
+  background-size:cover; background-position:center top;
+  border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.18);
+  transition:.35s; text-decoration:none; flex-shrink:0;
+  position:relative;
+  pointer-events: auto;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.btn:hover { transform:scale(1.04); }
+.btn::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+#spirit { background-image:url('images/harmoni.jpg'); }
+#psyche { background-image:url('images/elegan.jpg'); }
+#finance { background-image:url('images/financ.jpg'); }
+@media (max-width:800px) {
+  body { flex-direction:column; gap:14px; }
+  .btn { height:auto; width:min(70vw, 280px); }
+}
+</style>
+</head>
+<body>
+<a class="btn" id="spirit" href="spirit/index.html" data-label="Три опоры"></a>
+<a class="btn" id="psyche" href="psyche/index.html" data-label="Психология"></a>
+<a class="btn" id="finance" href="finance/index.html" data-label="Финансы"></a>
+</body>
+</html>

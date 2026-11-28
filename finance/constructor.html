@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🌸 Финансовый конструктор — Процентное равновесие</title>
+<style>
+:root {
+  --lav: #b39ddb; --lav2: #8e6cc9; --pink: #f2a7c3; --mint: #9fdcc3;
+  --gold: #e6c37a; --ink: #4a3f63; --soft: #7a6f96;
+  --glass: rgba(255,255,255,.72); --line: rgba(142,108,201,.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 500px at 8% -5%, rgba(242,167,195,.28), transparent 60%),
+    radial-gradient(900px 600px at 95% 0%, rgba(179,157,219,.32), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(159,220,195,.25), transparent 60%),
+    linear-gradient(160deg, #faf6ff 0%, #fdf3f7 55%, #f6fbf9 100%);
+  min-height: 100vh; padding-bottom: 40px;
+}
+.petal { position: fixed; font-size: 28px; opacity: .4; pointer-events: none; z-index: 0;
+  animation: drift 16s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(70px) rotate(8deg); } }
+header { position: relative; z-index: 1; text-align: center; padding: 40px 16px 16px; }
+.logo { font-size: 48px; filter: drop-shadow(0 6px 14px rgba(142,108,201,.35)); }
+h1 { font-family: Georgia, serif; font-size: clamp(20px, 4.5vw, 34px); line-height: 1.3; margin: 8px auto;
+  background: linear-gradient(90deg, #8e6cc9, #e8699b, #c9a24d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--soft); font-size: 15px; }
+nav { position: sticky; top: 0; z-index: 40; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+  padding: 8px; backdrop-filter: blur(12px); background: rgba(255,255,255,.6); border-bottom: 1px solid var(--line); }
+nav a { padding: 6px 12px; border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 13px;
+  background: rgba(255,255,255,.75); border: 1px solid var(--line); }
+main { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 12px; }
+.card { background: var(--glass); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.75);
+  border-radius: 22px; padding: 18px 16px; margin: 16px 0; box-shadow: 0 8px 28px rgba(142,108,201,.12); }
+h2 { font-family: Georgia, serif; font-size: clamp(17px, 3.5vw, 24px); margin-bottom: 12px; }
+.inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+label { display: block; font-size: 13px; color: var(--soft); margin-bottom: 4px; }
+input[type=number] { width: 100%; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.8); font-size: 15px; color: var(--ink); }
+.row { display: flex; align-items: center; gap: 10px; margin: 8px 0; padding: 8px 10px; border-radius: 14px; background: rgba(255,255,255,.5); }
+.row .name { flex: 1; min-width: 140px; font-size: 14px; }
+.barwrap { flex: 2; height: 14px; background: rgba(142,108,201,.12); border-radius: 999px; overflow: hidden; }
+.bar { height: 100%; border-radius: 999px; transition: width .4s ease; }
+.row .val { width: 130px; text-align: right; font-size: 13px; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.chip { background: rgba(255,255,255,.65); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; min-width: 140px; }
+.chip .k { font-size: 12px; color: var(--soft); }
+.chip .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+canvas { width: 100%; border-radius: 14px; display: block; margin-top: 10px; }
+.note { font-size: 13.5px; color: var(--soft); margin-top: 10px; line-height: 1.5; }
+footer { text-align: center; padding: 24px 16px; color: var(--soft); font-size: 13px; }
+@media (max-width: 600px) {
+  .row { flex-wrap: wrap; }
+  .row .val { width: 100%; text-align: left; margin-top: 4px; }
+  .inputs { grid-template-columns: 1fr; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  header { padding: 16px; }
+  .logo { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+<span class="petal" style="top:6%; left:2%">🌸</span>
+<span class="petal" style="top:40%; right:3%; animation-delay:-6s">🌼</span>
+
+<header>
+  <div class="logo">🌸</div>
+  <h1>Финансовый конструктор<br>Процентное равновесие</h1>
+  <p class="sub">Меняй цифры — смотри, как меняются проценты и срок ипотеки</p>
+</header>
+
+<nav>
+  <a href="#income">💰 Доходы</a>
+  <a href="#expenses">🏠 Расходы</a>
+  <a href="#view">📊 Проценты</a>
+  <a href="#mortgage">🏦 Ипотека</a>
+  <a href="#extra">🎛 Доп. доход</a>
+</nav>
+
+<main>
+<section class="card" id="income">
+  <h2>💰 Доходы (редактируй)</h2>
+  <div class="inputs">
+    <div><label>Основная зарплата</label><input type="number" id="salary" value="41000" min="0" step="1000"></div>
+    <div><label>Помощь родственников</label><input type="number" id="help" value="0" min="0" step="500"></div>
+    <div><label>Алименты</label><input type="number" id="alimony" value="0" min="0" step="500"></div>
+    <div><label>Другие источники</label><input type="number" id="other" value="0" min="0" step="500"></div>
+  </div>
+  <div class="chips">
+    <div class="chip"><div class="k">Общий доход</div><div class="v" id="totalIncome">41 000 ₽</div></div>
+  </div>
+</section>
+
+<section class="card" id="expenses">
+  <h2>🏠 Расходы (редактируй)</h2>
+  <div class="inputs">
+    <div><label>Ипотека</label><input type="number" id="mortgage" value="21000" min="0" step="500"></div>
+    <div><label>ЖКУ / квартира</label><input type="number" id="housing" value="5000" min="0" step="500"></div>
+    <div><label>Еда</label><input type="number" id="food" value="4000" min="0" step="500"></div>
+    <div><label>Ребёнку</label><input type="number" id="child" value="2000" min="0" step="500"></div>
+    <div><label>Плачу себе</label><input type="number" id="self" value="2000" min="0" step="500"></div>
+    <div><label>Развлечения</label><input type="number" id="fun" value="1600" min="0" step="200"></div>
+    <div><label>Подушка</label><input type="number" id="cushion" value="1000" min="0" step="200"></div>
+    <div><label>Инвестиции / акции</label><input type="number" id="invest" value="400" min="0" step="100"></div>
+    <div><label>Помощь родным</label><input type="number" id="relatives" value="400" min="0" step="100"></div>
+  </div>
+</section>
+
+<section class="card" id="view">
+  <h2>📊 Процентное видение жизни</h2>
+  <div id="bars"></div>
+  <canvas id="donut" style="height:320px;"></canvas>
+  <p class="note">Все статьи пересчитываются от общего дохода. Меняй цифры выше — график и проценты обновятся сразу.</p>
+</section>
+
+<section class="card" id="mortgage">
+  <h2>🏦 Ипотека</h2>
+  <div class="chips" id="mortChips"></div>
+  <canvas id="mortChart" style="height:280px;"></canvas>
+  <p class="note">Ставка для расчёта ~8% (подобрана под платёж). Реальная может отличаться. Досрочные платежи из доп. дохода сильно сокращают срок.</p>
+</section>
+
+<section class="card" id="extra">
+  <h2>🎛 Дополнительный доход</h2>
+  <label>Сумма доп. дохода в месяц: <span id="extraLabel">0 ₽</span></label>
+  <input type="range" id="extraSlider" min="0" max="40000" step="1000" value="0" style="width:100%; margin:10px 0;">
+  <div class="chips" id="extraChips"></div>
+  <p class="note">40% доп. дохода идёт на досрочное погашение ипотеки, 25% — в подушку, остальное распределяется. Смотри, как меняется срок.</p>
+</section>
+</main>
+
+<footer>
+  Процентное равновесие · конструктор · меняй цифры и смотри результат 🌸
+</footer>
+
+<script>
+const fmt = n => Math.round(n).toLocaleString('ru-RU');
+const R = 0.08 / 12;
+
+function getIncome() {
+  return +document.getElementById('salary').value +
+         +document.getElementById('help').value +
+         +document.getElementById('alimony').value +
+         +document.getElementById('other').value;
+}
+
+function getExpenses() {
+  return {
+    mortgage: +document.getElementById('mortgage').value,
+    housing: +document.getElementById('housing').value,
+    food: +document.getElementById('food').value,
+    child: +document.getElementById('child').value,
+    self: +document.getElementById('self').value,
+    fun: +document.getElementById('fun').value,
+    cushion: +document.getElementById('cushion').value,
+    invest: +document.getElementById('invest').value,
+    relatives: +document.getElementById('relatives').value
+  };
+}
+
+function principalFromPayment(pay, months = 240) {
+  if (pay <= 0) return 0;
+  return pay * (1 - Math.pow(1 + R, -months)) / R;
+}
+
+function monthsToPayoff(principal, monthly) {
+  if (monthly <= principal * R || principal <= 0) return 0;
+  return Math.ceil(-Math.log(1 - principal * R / monthly) / Math.log(1 + R));
+}
+
+function updateAll() {
+  const income = getIncome();
+  document.getElementById('totalIncome').textContent = fmt(income) + ' ₽';
+  const exp = getExpenses();
+  const totalExp = Object.values(exp).reduce((a, b) => a + b, 0);
+
+  // Bars
+  const barsEl = document.getElementById('bars');
+  const items = [
+    ['🏠 Ипотека', exp.mortgage, '#8e6cc9'],
+    ['🏡 ЖКУ', exp.housing, '#7fc8c0'],
+    ['🍲 Еда', exp.food, '#e08f5f'],
+    ['👦 Ребёнку', exp.child, '#5fa8d3'],
+    ['💜 Плачу себе', exp.self, '#b39ddb'],
+    ['🎡 Развлечения', exp.fun, '#e6c37a'],
+    ['🛡️ Подушка', exp.cushion, '#9fdcc3'],
+    ['📈 Инвестиции', exp.invest, '#5fa8d3'],
+    ['🎁 Родным', exp.relatives, '#f2a7c3']
+  ];
+  barsEl.innerHTML = items.map(([name, val, color]) => {
+    const pct = income > 0 ? (val / income * 100) : 0;
+    return `<div class="row">
+      <span class="name">${name}</span>
+      <div class="barwrap"><div class="bar" style="width:${Math.min(pct,100)}%;background:${color}"></div></div>
+      <span class="val">${fmt(val)} ₽ · ${pct.toFixed(1)}%</span>
+    </div>`;
+  }).join('') + `<div class="row" style="background:rgba(230,195,122,.25)"><span class="name"><b>Итого расходов</b></span><div class="barwrap"></div><span class="val"><b>${fmt(totalExp)} ₽ · ${(totalExp/income*100||0).toFixed(1)}%</b></span></div>`;
+
+  drawDonut(income, items);
+  updateMortgage(income, exp.mortgage);
+  updateExtra(income, exp.mortgage);
+}
+
+function drawDonut(income, items) {
+  const c = document.getElementById('donut');
+  const ctx = c.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  c.width = rect.width * dpr; c.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = rect.width, H = rect.height;
+  ctx.clearRect(0, 0, W, H);
+  const cx = W * 0.35, cy = H / 2, rad = Math.min(W * 0.28, H * 0.4);
+  let a = -Math.PI / 2;
+  const total = items.reduce((s, i) => s + i[1], 0) || 1;
+  items.forEach(([name, val, color]) => {
+    const sw = (val / total) * Math.PI * 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, rad, a, a + sw); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+    a += sw;
+  });
+  ctx.fillStyle = '#4a3f63'; ctx.textAlign = 'center'; ctx.font = 'bold 18px Georgia';
+  ctx.fillText(fmt(income) + ' ₽', cx, cy + 6);
+  // simple legend
+  ctx.textAlign = 'left'; ctx.font = '12px Segoe UI';
+  let ly = 20;
+  items.forEach(([name, val, color]) => {
+    ctx.fillStyle = color; ctx.fillRect(W * 0.62, ly, 12, 12);
+    ctx.fillStyle = '#4a3f63';
+    ctx.fillText(name + ' ' + (income ? (val/income*100).toFixed(0) : 0) + '%', W * 0.62 + 18, ly + 10);
+    ly += 22;
+  });
+}
+
+function updateMortgage(income, pay) {
+  const princ = principalFromPayment(pay);
+  const totalPay = pay * 240;
+  const over = totalPay - princ;
+  document.getElementById('mortChips').innerHTML = `
+    <div class="chip"><div class="k">Платёж</div><div class="v">${fmt(pay)} ₽</div></div>
+    <div class="chip"><div class="k">Доля от дохода</div><div class="v">${income ? (pay/income*100).toFixed(1) : 0}%</div></div>
+    <div class="chip"><div class="k">Тело (расчёт)</div><div class="v">≈ ${fmt(princ/1e6)} млн</div></div>
+    <div class="chip"><div class="k">Переплата 20 лет</div><div class="v">≈ ${fmt(over/1e6)} млн</div></div>
+  `;
+  drawMortChart(princ, pay);
+}
+
+function drawMortChart(princ, basePay) {
+  const c = document.getElementById('mortChart');
+  const ctx = c.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = c.getBoundingClientRect();
+  c.width = rect.width * dpr; c.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = rect.width, H = rect.height;
+  ctx.clearRect(0, 0, W, H);
+  const extra = +document.getElementById('extraSlider').value * 0.4;
+  const seriesBase = balanceSeries(princ, basePay);
+  const seriesExtra = balanceSeries(princ, basePay + extra);
+  const maxM = Math.max(seriesBase.length, seriesExtra.length, 1);
+  const pad = 40;
+  const X = i => pad + (W - pad * 1.5) * i / maxM;
+  const Y = b => 20 + (H - 50) * (1 - b / princ);
+  function draw(series, color) {
+    ctx.beginPath();
+    series.forEach((b, i) => i ? ctx.lineTo(X(i), Y(b)) : ctx.moveTo(X(i), Y(b)));
+    ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.stroke();
+  }
+  draw(seriesBase, '#8e6cc9');
+  draw(seriesExtra, '#c9a24d');
+  ctx.fillStyle = '#7a6f96'; ctx.font = '11px Segoe UI';
+  ctx.fillText('0', pad, H - 10);
+  ctx.fillText(Math.round(maxM/12) + ' лет', W - 50, H - 10);
+}
+
+function balanceSeries(princ, monthly) {
+  let b = princ, arr = [b], n = 0;
+  while (b > 1 && n < 400) {
+    b = b * (1 + R) - monthly;
+    if (b < 0) b = 0;
+    arr.push(b); n++;
+  }
+  return arr;
+}
+
+function updateExtra(income, baseMort) {
+  const extra = +document.getElementById('extraSlider').value;
+  document.getElementById('extraLabel').textContent = fmt(extra) + ' ₽';
+  const addMort = extra * 0.4;
+  const newPay = baseMort + addMort;
+  const princ = principalFromPayment(baseMort);
+  const months = monthsToPayoff(princ, newPay);
+  const years = (months / 12).toFixed(1);
+  document.getElementById('extraChips').innerHTML = `
+    <div class="chip"><div class="k">На ипотеку из доп.</div><div class="v">${fmt(addMort)} ₽</div></div>
+    <div class="chip"><div class="k">Новый срок</div><div class="v">${months ? years + ' лет' : '—'}</div></div>
+    <div class="chip"><div class="k">В подушку</div><div class="v">${fmt(extra * 0.25)} ₽</div></div>
+  `;
+  drawMortChart(princ, baseMort);
+}
+
+['salary','help','alimony','other','mortgage','housing','food','child','self','fun','cushion','invest','relatives'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateAll);
+});
+document.getElementById('extraSlider').addEventListener('input', updateAll);
+
+window.addEventListener('resize', updateAll);
+updateAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🌸 Будда — Просто о том, что помогает</title>
+<style>
+:root { --ink:#3d3550; --soft:#6b6080; --gold:#c9a24d; --glass:rgba(255,255,255,.78); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink);
+  background: url('im.jpg') center/cover fixed;
+  min-height:100vh; padding-bottom:40px;
+}
+body::before {
+  content:""; position:fixed; inset:0; background:rgba(250,246,255,.55); z-index:0; pointer-events:none;
+}
+.petal { position:fixed; font-size:26px; opacity:.4; pointer-events:none; z-index:1; animation:drift 18s ease-in-out infinite alternate; }
+@keyframes drift { from{transform:translateY(0) rotate(-5deg)} to{transform:translateY(60px) rotate(7deg)} }
+header, main, footer { position:relative; z-index:2; }
+header { text-align:center; padding:48px 16px 20px; }
+.logo { font-size:50px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.15)); }
+h1 { font-family:Georgia,serif; font-size:clamp(22px,5vw,36px); line-height:1.3; margin:10px auto;
+  background:linear-gradient(90deg,#8e6cc9,#c9a24d); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.sub { color:var(--soft); font-size:15px; max-width:640px; margin:0 auto; }
+nav { position:sticky; top:0; z-index:30; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
+  padding:8px; background:rgba(255,255,255,.65); backdrop-filter:blur(10px); border-bottom:1px solid rgba(201,162,77,.3); }
+nav a { padding:6px 12px; border-radius:999px; text-decoration:none; color:var(--ink); font-size:13px; background:rgba(255,255,255,.7); }
+main { max-width:860px; margin:0 auto; padding:12px; }
+.card { background:var(--glass); backdrop-filter:blur(8px); border-radius:22px; padding:20px 18px; margin:16px 0;
+  box-shadow:0 8px 28px rgba(0,0,0,.08); border:1px solid rgba(255,255,255,.6); }
+h2 { font-family:Georgia,serif; font-size:clamp(17px,3.5vw,22px); margin-bottom:10px; color:#6a4fa3; }
+.num { display:inline-block; background:#e6c37a; color:#fff; width:26px; height:26px; border-radius:50%; text-align:center; line-height:26px; font-size:14px; margin-right:8px; }
+p { line-height:1.65; margin-bottom:10px; }
+.quote { font-family:Georgia,serif; font-style:italic; color:#8e6cc9; border-left:3px solid #e6c37a; padding-left:12px; margin:12px 0; }
+footer { text-align:center; padding:24px 16px; color:var(--soft); font-size:13px; }
+@media (max-width:600px) { .card{padding:16px 14px;} header{padding:36px 12px 16px;} }
+</style>
+</head>
+<body>
+<span class="petal" style="top:10%;left:4%">🌸</span>
+<span class="petal" style="top:45%;right:5%;animation-delay:-7s">🪷</span>
+
+<header>
+  <div class="logo">🌸</div>
+  <h1>Просто о том, что поможет изменить жизнь к лучшему</h1>
+  <p class="sub">Наставления Будды Шакьямуни. Ни к чему не обязывают, но могут сделать жизнь спокойнее и яснее.</p>
+</header>
+
+<nav>
+  <a href="#1">1</a><a href="#2">2</a><a href="#3">3</a><a href="#4">4</a><a href="#5">5</a>
+  <a href="#6">6</a><a href="#7">7</a><a href="#8">8</a><a href="#9">9</a><a href="#10">10</a>
+</nav>
+
+<main>
+<section class="card" id="1">
+  <h2><span class="num">1</span> Начинать с малого — это нормально</h2>
+  <p class="quote">«Кувшин наполняется постепенно, капля за каплей. Как и мудрый человек помалу наполняется добром».</p>
+  <p>Все мы начинаем с малого. Если быть последовательным и терпеливым, кувшин наполняется. Никто не получает всё сразу. Счастлив тот, кто готов начать с малого и продолжать.</p>
+</section>
+
+<section class="card" id="2">
+  <h2><span class="num">2</span> Мысли материальны</h2>
+  <p class="quote">«Все, что мы собой представляем, — результат того, что мы думаем о себе».</p>
+  <p>Мышление определяет действия, действия — результат. Дурные мысли разрушают, чистые намерения приносят спокойствие. Изменив мышление, меняешь и жизнь.</p>
+</section>
+
+<section class="card" id="3">
+  <h2><span class="num">3</span> Прощайте</h2>
+  <p class="quote">«Ненависть никогда не прекратит ненависть в этом мире. Только любовь положит ей конец».</p>
+  <p>Когда отпускаешь непрощение, освобождаешь и себя. Нет пожара сильнее страсти, акулы свирепее ненависти и урагана опустошительнее жадности.</p>
+</section>
+
+<section class="card" id="4">
+  <h2><span class="num">4</span> Ваши поступки имеют значение</h2>
+  <p class="quote">«Если есть что-то, что стоит делать, делайте это от всего сердца».</p>
+  <p>Чтобы развиваться, нужно действовать каждый день. Если взялся — вкладывай душу. Бог даёт птице червя, но не бросает его в гнездо.</p>
+</section>
+
+<section class="card" id="5">
+  <h2><span class="num">5</span> Пытайтесь понять</h2>
+  <p class="quote">«Отвечайте всегда только добром, только так можно сделать этот мир лучше».</p>
+  <p>Сначала постарайся понять другого, потом — чтобы поняли тебя. Когда сердишься — остановись. Больше сосредоточься на том, чтобы быть счастливым, чем быть правым.</p>
+</section>
+
+<section class="card" id="6">
+  <h2><span class="num">6</span> Управляйте своим разумом</h2>
+  <p class="quote">«Обуздание мысли… — благо. Обузданная мысль приводит к счастью».</p>
+  <p>Кто победит себя, тот сильнее любого владыки. Нельзя запретить птице пролететь над головой, но можно не дать ей свить гнездо. Мысли можно направлять.</p>
+</section>
+
+<section class="card" id="7">
+  <h2><span class="num">7</span> Живите в гармонии</h2>
+  <p class="quote">«Счастливы умиротворённые, отрешившись от побед и поражений».</p>
+  <p>Гармония — не снаружи (новая работа, вещи, отношения). Она внутри. Не ищи вовне то, что может быть только в сердце.</p>
+</section>
+
+<section class="card" id="8">
+  <h2><span class="num">8</span> Будьте благодарны</h2>
+  <p class="quote">«Здоровье — величайший дар, удовлетворённость — лучшее достояние».</p>
+  <p>Всегда есть за что благодарить. Не все проснулись сегодня. Благодарное сердце делает сильнее.</p>
+</section>
+
+<section class="card" id="9">
+  <h2><span class="num">9</span> Будьте верны тому, что знаете</h2>
+  <p class="quote">«Как крепкая скала не может быть сдвинута ветром, так мудрецы непоколебимы среди хулы и похвал».</p>
+  <p>Мы часто знаем, как поступить, но не делаем. Неудача чаще приходит не от незнания, а от того, что не сделали то, что знали.</p>
+</section>
+
+<section class="card" id="10">
+  <h2><span class="num">10</span> Делитесь счастьем</h2>
+  <p class="quote">«Тысячи свечей можно зажечь от единственной свечи, и жизнь её не станет короче».</p>
+  <p>Счастья не становится меньше, когда им делишься — его становится больше. Не прячь его.</p>
+</section>
+
+<section class="card">
+  <h2>Главное</h2>
+  <p class="quote">«Не верьте всему, что говорят, но проверяйте всё на собственном опыте. Будьте сами себе путеводным светом».</p>
+</section>
+</main>
+
+<footer>Наставления Будды · для спокойствия и ясности 🪷</footer>
+</body>
+</html>

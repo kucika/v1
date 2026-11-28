@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a3a6b">
+<title>Лилия — вход</title>
+<link rel="manifest" href="manifest.json">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: linear-gradient(160deg, #1a3a6b 0%, #2d5aa0 50%, #4a7bc8 100%);
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  font-family:"Segoe UI",system-ui,sans-serif;
+}
+.lily-btn {
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: auto;
+  width: min(220px, 55vw); height: min(220px, 55vw); border-radius: 50%;
+  background: url('lily44.jpg') center/cover;
+  border: 6px solid rgba(255,255,255,.35);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+  cursor: pointer; transition: .35s; display:block;
+}
+.lily-btn:hover { transform: scale(1.08); }
+</style>
+</head>
+<body>
+<a href="main.html" class="lily-btn" title="Войти"></a>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

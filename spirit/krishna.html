@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🪈 Кришна — Трансформация теневых качеств</title>
+<style>
+:root { --ink:#2c3e50; --soft:#5d6d7e; --dark:#4a235a; --light:#1a5276; --gold:#d4ac0d; --glass:rgba(255,255,255,.82); }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink);
+  background: url('crih.jpg') center/cover fixed;
+  min-height:100vh; padding-bottom:40px;
+}
+body::before {
+  content:""; position:fixed; inset:0; background:rgba(255,250,245,.45); z-index:0; pointer-events:none;
+}
+header, main, footer { position:relative; z-index:2; }
+header { text-align:center; padding:40px 16px 16px; }
+.logo { font-size:48px; filter:drop-shadow(0 4px 12px rgba(0,0,0,.2)); }
+h1 { font-family:Georgia,serif; font-size:clamp(20px,4.5vw,34px); line-height:1.3; margin:8px auto;
+  background:linear-gradient(90deg,#1a5276,#d4ac0d); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.sub { color:var(--soft); font-size:15px; max-width:680px; margin:0 auto; }
+main { max-width:900px; margin:0 auto; padding:12px; }
+.card { background:var(--glass); backdrop-filter:blur(10px); border-radius:22px; padding:20px 18px; margin:16px 0;
+  box-shadow:0 8px 28px rgba(0,0,0,.1); }
+h2 { font-family:Georgia,serif; font-size:clamp(17px,3.5vw,22px); margin-bottom:14px; color:#1a5276; }
+.intro { line-height:1.6; margin-bottom:16px; }
+.quality { 
+  display:flex; align-items:center; gap:12px; margin:10px 0; padding:12px 14px; border-radius:16px;
+  background:rgba(255,255,255,.6); cursor:pointer; transition:.35s; border:1px solid transparent;
+  user-select:none;
+}
+.quality:hover { transform:translateX(4px); border-color:#d4ac0d; }
+.quality .shadow { 
+  font-weight:700; color:#4a235a; min-width:140px; transition:.4s;
+}
+.quality .arrow { color:#d4ac0d; font-size:18px; opacity:.6; transition:.4s; }
+.quality .light { 
+  color:#1a5276; font-weight:600; opacity:.35; transition:.45s; flex:1;
+}
+.quality.transformed .shadow { color:#7f8c8d; text-decoration:line-through; opacity:.5; }
+.quality.transformed .arrow { opacity:1; transform:scale(1.2); }
+.quality.transformed .light { opacity:1; color:#117a65; }
+.quality.transformed { background:rgba(212,172,13,.15); }
+.note { font-size:13.5px; color:var(--soft); margin-top:12px; font-style:italic; }
+footer { text-align:center; padding:24px 16px; color:var(--soft); font-size:13px; }
+@media (max-width:600px) {
+  .quality { flex-wrap:wrap; }
+  .quality .shadow { min-width:100%; }
+  .quality .light { min-width:100%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🦚</div>
+  <div class="title-wrap">
+    <h1>Кришна и трансформация теневых качеств</h1>
+    <p class="sub">Нажми на любое качество — увидишь, во что оно может превратиться при осознанном отношении</p>
+  </div>
+</header>
+
+<main>
+<section class="card">
+  <h2>Как это работает</h2>
+  <p class="intro">В традициях, связанных с Кришной, теневые качества не считаются абсолютным злом. Это сырьё. Когда человек замечает их и направляет осознанно, они меняют форму. Страх становится внимательностью, упрямство — настойчивостью, гнев — энергией защиты границ.</p>
+  <p class="intro">Ниже список. Тёмным цветом — исходное качество. Нажми на строку — она трансформируется в светлую версию.</p>
+</section>
+
+<section class="card">
+  <h2>Трансформации</h2>
+  <div id="list"></div>
+  <p class="note">Качество само по себе нейтрально. Оно становится разрушительным или созидательным в зависимости от того, замечаешь ли ты его и куда направляешь.</p>
+</section>
+</main>
+
+<footer>Кришна · трансформация теней в свет 🪈</footer>
+
+<script>
+const qualities = [
+  ["Страх", "осторожность / внимательность"],
+  ["Упрямство", "настойчивость / устойчивость"],
+  ["Гнев", "энергия действия / защита границ"],
+  ["Зависть", "стремление к росту / ясное видение того, чего хочешь"],
+  ["Лень", "умение отдыхать и беречь силы / выбор действительно важного"],
+  ["Гордость", "чувство собственного достоинства / самоуважение"],
+  ["Жадность", "бережливость / умение ценить и сохранять ресурсы"],
+  ["Тревожность", "предусмотрительность / умение заранее готовиться"],
+  ["Обида", "умение замечать свои границы и говорить о них"],
+  ["Стыд", "совесть / чувствительность к тому, что действительно важно"],
+  ["Нетерпение", "живость и скорость реакции (когда она уместна)"],
+  ["Контроль", "ответственность и организованность"],
+  ["Замкнутость", "умение быть с собой и не растворяться в других"],
+  ["Критика", "способность видеть недостатки и улучшать"],
+  ["Желание нравиться", "умение строить контакт и учитывать других"]
+];
+
+const list = document.getElementById('list');
+qualities.forEach(([shadow, light], i) => {
+  const div = document.createElement('div');
+  div.className = 'quality';
+  div.innerHTML = `
+    <span class="shadow">${shadow}</span>
+    <span class="arrow">→</span>
+    <span class="light">${light}</span>
+  `;
+  div.addEventListener('click', () => div.classList.toggle('transformed'));
+  list.appendChild(div);
+});
+</script>
+</body>
+</html>

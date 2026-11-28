@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мысли материальны — Топ-10 престижных профессий</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1419;
+  --card: rgba(255,255,255,0.04);
+  --accent: #c9a87c;
+  --accent2: #7eb8d4;
+  --text: #e8e6e3;
+  --muted: #a0a0a0;
+  --border: rgba(201,168,124,0.25);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+#bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  opacity: 0.35;
+}
+.header {
+  text-align: center;
+  padding: 80px 20px 50px;
+  position: relative;
+}
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #f5e6d3, #c9a87c, #7eb8d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+.header .subtitle {
+  max-width: 820px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+.header .subtitle strong { color: var(--accent); font-weight: 500; }
+.container { max-width: 1180px; margin: 0 auto; padding: 20px; }
+.profession {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 40px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 36px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.profession:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.photo-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.photo-wrap img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  width: 100%;
+  height: 100%; min-height: 380px; object-fit: cover;
+  object-fit: cover;
+  display: block;
+}
+.number {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: rgba(15,20,25,0.75);
+  color: var(--accent);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  backdrop-filter: blur(4px);
+}
+.content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.content .role { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+.ksa { display: flex; flex-direction: column; gap: 16px; }
+.ksa-item h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent2);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.ksa-item ul {
+  list-style: none;
+  padding-left: 0;
+}
+.ksa-item li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 6px;
+  font-size: 0.98rem;
+}
+.salary {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(201,168,124,0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+}
+.salary strong { color: var(--accent); }
+.salary .eu { color: var(--accent2); }
+footer {
+  text-align: center;
+  padding: 60px 20px 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (max-width: 900px) {
+  .profession { grid-template-columns: 1fr; }
+  .photo-wrap img { height: 280px; }
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  .header { padding-top: 50px; }
+}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header class="header">
+  <h1>Мысли материальны</h1>
+  <p class="subtitle">
+    Когда человек глубоко знает <strong>должностную инструкцию</strong>, обладает необходимыми знаниями, умениями и навыками — его мысли перестают быть абстракцией. Они материализуются в реальной должности, статусе и положении в обществе. Знание порождает действие, действие — результат, результат — реальность.
+  </p>
+</header>
+
+<main class="container">
+
+  <!-- 1 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">01</span>
+      <img src="images/01_IT_programmer.jpg" alt="IT-программист">
+    </div>
+    <div class="content">
+      <h2>Программист / IT-специалист</h2>
+      <div class="role">Самая престижная профессия по мнению россиян</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Алгоритмы, структуры данных, принципы ООП и функционального программирования</li>
+            <li>Языки программирования (Python, JavaScript, Java, C++, Go и др.)</li>
+            <li>Базы данных, SQL/NoSQL, архитектура приложений, сети, Git и DevOps-практики</li>
+            <li>Основы кибербезопасности и работы с API</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Писать чистый, поддерживаемый и эффективный код</li>
+            <li>Отлаживать программы, анализировать логи и находить узкие места</li>
+            <li>Проектировать архитектуру систем и работать в команде по методологиям Agile</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Аналитическое и системное мышление</li>
+            <li>Способность к непрерывному самообучению</li>
+            <li>Умение решать сложные задачи и работать в условиях неопределённости</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 200–300 тыс. ₽/мес (≈ $2 400–3 600).<br>
+        <span class="eu">Европа (среднее по Западной): $5 000–9 000/мес</span> — в 2–3 раза выше.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">02</span>
+      <img src="images/02_doctor_dentist.jpg" alt="Врач">
+    </div>
+    <div class="content">
+      <h2>Врач (стоматолог / хирург)</h2>
+      <div class="role">Высокий социальный статус и ответственность за жизни людей</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Анатомия, физиология, патофизиология, фармакология</li>
+            <li>Методы диагностики, лечения и профилактики заболеваний</li>
+            <li>Клинические протоколы, медицинская этика и право</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Проводить осмотр, ставить диагноз и назначать лечение</li>
+            <li>Выполнять медицинские манипуляции и операции</li>
+            <li>Эффективно коммуницировать с пациентами и коллегами</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Эмпатия и умение успокаивать пациентов</li>
+            <li>Точность, внимательность и стрессоустойчивость</li>
+            <li>Ответственность и способность принимать решения в критических ситуациях</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 150–250 тыс. ₽/мес (≈ $1 800–3 000).<br>
+        <span class="eu">Европа: $4 000–10 000+/мес</span> (особенно специалисты).
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">03</span>
+      <img src="images/03_military_officer.jpg" alt="Военнослужащий">
+    </div>
+    <div class="content">
+      <h2>Военнослужащий</h2>
+      <div class="role">Служение стране, дисциплина и лидерство</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Уставы Вооружённых Сил, тактика, вооружение и военная техника</li>
+            <li>Правовые основы военной службы и международное гуманитарное право</li>
+            <li>Основы управления подразделениями</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Командовать личным составом и принимать решения в условиях стресса</li>
+            <li>Организовывать боевую и повседневную деятельность</li>
+            <li>Поддерживать высокую физическую и морально-психологическую готовность</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Дисциплина, самоконтроль и ответственность</li>
+            <li>Лидерские качества и умение работать в команде</li>
+            <li>Стойкость и способность действовать в экстремальных условиях</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 80–150 тыс. ₽/мес (≈ $1 000–1 800) в зависимости от звания и условий.<br>
+        <span class="eu">Европа: $3 000–6 000/мес</span> для офицеров.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">04</span>
+      <img src="images/04_engineer.jpg" alt="Инженер">
+    </div>
+    <div class="content">
+      <h2>Инженер</h2>
+      <div class="role">Создание и развитие технической инфраструктуры</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Фундаментальные технические науки (физика, математика, материаловедение)</li>
+            <li>Системы автоматизированного проектирования (CAD/CAM), стандарты и нормы</li>
+            <li>Технологии производства, безопасность и экология</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Разрабатывать проекты, рассчитывать конструкции и системы</li>
+            <li>Читать и создавать техническую документацию и чертежи</li>
+            <li>Контролировать качество и внедрять улучшения</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Аналитическое и пространственное мышление</li>
+            <li>Внимание к деталям и системный подход</li>
+            <li>Способность к инновациям и решению инженерных задач</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 120–200 тыс. ₽/мес (≈ $1 500–2 400).<br>
+        <span class="eu">Европа: $4 500–8 000/мес</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">05</span>
+      <img src="images/05_qualified_worker.jpg" alt="Квалифицированный рабочий">
+    </div>
+    <div class="content">
+      <h2>Квалифицированный рабочий</h2>
+      <div class="role">Мастерство, точность и высокая востребованность</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Технологии обработки материалов, устройство станков и оборудования</li>
+            <li>Правила техники безопасности, допуски и посадки, качество продукции</li>
+            <li>Основы черчения и технической документации</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Настраивать и обслуживать оборудование (станки с ЧПУ и др.)</li>
+            <li>Выполнять точные операции и контролировать качество</li>
+            <li>Соблюдать технологический процесс</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Точность движений и развитая моторика</li>
+            <li>Ответственность и дисциплинированность</li>
+            <li>Способность работать в условиях производства</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 100–180 тыс. ₽/мес (≈ $1 200–2 200).<br>
+        <span class="eu">Европа: $3 500–6 000/мес</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">06</span>
+      <img src="images/06_civil_servant.jpg" alt="Госслужащий">
+    </div>
+    <div class="content">
+      <h2>Государственный служащий</h2>
+      <div class="role">Служение обществу и обеспечение функционирования государства</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Конституция, административное право, отраслевое законодательство</li>
+            <li>Документооборот, регламенты и процедуры государственного управления</li>
+            <li>Основы экономики и социальной политики</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Готовить и согласовывать документы, вести делопроизводство</li>
+            <li>Взаимодействовать с гражданами и организациями</li>
+            <li>Соблюдать правовые нормы и этические стандарты</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Системность и организованность</li>
+            <li>Коммуникативные способности и дипломатичность</li>
+            <li>Ответственность и беспристрастность</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 80–150 тыс. ₽/мес (≈ $1 000–1 800).<br>
+        <span class="eu">Европа: $3 500–7 000/мес</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">07</span>
+      <img src="images/07_top_manager.jpg" alt="Топ-менеджер">
+    </div>
+    <div class="content">
+      <h2>Топ-менеджер</h2>
+      <div class="role">Стратегическое руководство и создание ценности</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Стратегический менеджмент, финансы, маркетинг, HR</li>
+            <li>Экономика отрасли, конкурентная среда и управление рисками</li>
+            <li>Современные подходы к управлению организацией</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Формировать стратегию и принимать ключевые решения</li>
+            <li>Мотивировать команду и управлять изменениями</li>
+            <li>Анализировать рынки и результаты деятельности</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Лидерство и визионерское мышление</li>
+            <li>Высокие коммуникативные и переговорные способности</li>
+            <li>Эмоциональный интеллект и стрессоустойчивость</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 300 тыс. ₽+/мес (≈ $3 600+).<br>
+        <span class="eu">Европа: $8 000–20 000+/мес</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">08</span>
+      <img src="images/08_lawyer.jpg" alt="Юрист">
+    </div>
+    <div class="content">
+      <h2>Юрист / Адвокат</h2>
+      <div class="role">Защита прав и правовое обеспечение общества</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Отрасли права (гражданское, уголовное, корпоративное, административное и др.)</li>
+            <li>Судебная практика, процессуальные нормы и источники права</li>
+            <li>Юридическая техника и методы правового анализа</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Анализировать документы и правовые ситуации</li>
+            <li>Готовить исковые заявления, договоры, заключения</li>
+            <li>Представлять интересы в суде и вести переговоры</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Логическое и критическое мышление</li>
+            <li>Убедительность и риторические способности</li>
+            <li>Этичность и конфиденциальность</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 150–300 тыс. ₽/мес (≈ $1 800–3 600).<br>
+        <span class="eu">Европа: $5 000–12 000/мес</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">09</span>
+      <img src="images/09_financier.jpg" alt="Финансист">
+    </div>
+    <div class="content">
+      <h2>Финансист / Экономист</h2>
+      <div class="role">Управление ресурсами и создание финансовой устойчивости</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Финансовый анализ, бухгалтерский учёт, налогообложение</li>
+            <li>Инвестиции, рынки капитала, управление рисками</li>
+            <li>Экономическая теория и методы прогнозирования</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Составлять отчётность и анализировать финансовые показатели</li>
+            <li>Строить финансовые модели и прогнозы</li>
+            <li>Управлять денежными потоками и оптимизировать затраты</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Аналитический склад ума и внимание к цифрам</li>
+            <li>Точность и аккуратность</li>
+            <li>Ответственность за финансовые решения</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 150–250 тыс. ₽/мес (≈ $1 800–3 000).<br>
+        <span class="eu">Европа: $5 000–10 000/мес</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">10</span>
+      <img src="images/10_teacher.jpg" alt="Учитель">
+    </div>
+    <div class="content">
+      <h2>Учитель / Педагог</h2>
+      <div class="role">Формирование будущего через знания и воспитание</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Педагогика, возрастная психология, методика преподавания</li>
+            <li>Предметная область и современные образовательные технологии</li>
+            <li>Основы оценивания и индивидуального подхода</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Ясно и интересно объяснять материал</li>
+            <li>Мотивировать учеников и создавать благоприятную атмосферу</li>
+            <li>Планировать уроки и оценивать результаты обучения</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Эмпатия и эмоциональный интеллект</li>
+            <li>Креативность и гибкость</li>
+            <li>Коммуникабельность и терпение</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 50–90 тыс. ₽/мес (≈ $600–1 100).<br>
+        <span class="eu">Европа: $3 000–5 500/мес</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="profession">
+    <div class="photo-wrap">
+      <span class="number">11</span>
+      <img src="images/11_cleaner.jpg" alt="Уборщик">
+    </div>
+    <div class="content">
+      <h2>Уборщик / Специалист по чистоте</h2>
+      <div class="role">Божественная профессия поддержания порядка, санитарии и гигиены — основа любой экономической и социальной деятельности</div>
+      <div class="ksa">
+        <div class="ksa-item">
+          <h3>Знания</h3>
+          <ul>
+            <li>Санитарные нормы и правила (СанПиН), виды загрязнений и способы их удаления</li>
+            <li>Безопасные чистящие средства, химия и экология уборки</li>
+            <li>Технологии уборки помещений, оборудования и территорий</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Умения</h3>
+          <ul>
+            <li>Качественно и быстро поддерживать чистоту в любых условиях</li>
+            <li>Работать с профессиональным инвентарём и техникой</li>
+            <li>Соблюдать гигиену и предотвращать распространение инфекций</li>
+          </ul>
+        </div>
+        <div class="ksa-item">
+          <h3>Навыки</h3>
+          <ul>
+            <li>Внимательность, ответственность и аккуратность</li>
+            <li>Физическая выносливость и организованность</li>
+            <li>Понимание своей ключевой роли в здоровье общества и эффективности любых отраслей</li>
+          </ul>
+        </div>
+      </div>
+      <div class="salary">
+        <strong>Ориентировочная оплата:</strong> Россия — 35–60 тыс. ₽/мес (≈ $430–730).<br>
+        <span class="eu">Европа (Западная): $2 500–4 500/мес</span> — в 5–7 раз выше, что отражает высокую ценность чистоты и порядка в развитых странах.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Дайджест создан на основе опроса SuperJob (2025–2026). Зарплаты ориентировочные (курс ≈82 ₽/$). Мысли, подкреплённые знаниями, умениями и навыками, становятся реальностью — включая самую важную профессию поддержания чистоты.
+</footer>
+
+<script>
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = (Math.random() - 0.5) * 0.4;
+    this.opacity = Math.random() * 0.5 + 0.1;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201, 168, 124, ${this.opacity})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Процентное равновесие — дайджест финансов</title>
+<style>
+:root{
+  --lav:#b39ddb; --lav2:#8e6cc9; --pink:#f2a7c3; --mint:#9fdcc3;
+  --gold:#e6c37a; --ink:#4a3f63; --soft:#7a6f96;
+  --glass:rgba(255,255,255,.66); --line:rgba(142,108,201,.25);
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 8% -5%, rgba(242,167,195,.25), transparent 60%),
+    radial-gradient(900px 600px at 95% 0%, rgba(179,157,219,.30), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(159,220,195,.22), transparent 60%),
+    linear-gradient(160deg,#faf6ff 0%,#fdf3f7 55%,#f6fbf9 100%);
+  min-height:100vh; padding-bottom:60px;
+}
+.petal{position:fixed; font-size:26px; opacity:.5; pointer-events:none; z-index:0;
+  animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(60px) rotate(10deg)}}
+header{position:relative; z-index:1; text-align:center; padding:64px 20px 30px}
+.logo{font-size:56px; filter:drop-shadow(0 6px 14px rgba(142,108,201,.35));
+  animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+h1{font-family:Georgia,serif; font-size:clamp(26px,4.4vw,44px); line-height:1.25;
+  margin:16px auto 12px; max-width:900px;
+  background:linear-gradient(90deg,#8e6cc9,#e8699b,#c9a24d);
+  -webkit-background-clip:text; background-clip:text; color:transparent;}
+.sub{color:var(--soft); font-size:17px; max-width:720px; margin:0 auto}
+nav{position:sticky; top:0; z-index:50; display:flex; gap:8px; flex-wrap:wrap;
+  justify-content:center; padding:10px; backdrop-filter:blur(10px);
+  background:rgba(255,255,255,.55); border-bottom:1px solid var(--line)}
+nav a{padding:7px 14px; border-radius:999px; text-decoration:none; color:var(--ink);
+  font-size:14px; background:rgba(255,255,255,.7); border:1px solid var(--line);
+  transition:.25s}
+nav a:hover{background:linear-gradient(90deg,#b39ddb,#f2a7c3); color:#fff;
+  box-shadow:0 6px 18px rgba(142,108,201,.35); transform:translateY(-2px)}
+main{position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:20px}
+section{margin:34px 0}
+.card{background:var(--glass); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.7);
+  border-radius:26px; padding:26px 28px; box-shadow:0 10px 34px rgba(142,108,201,.13);
+  transition:.35s}
+.card:hover{box-shadow:0 16px 44px rgba(142,108,201,.28), 0 0 0 1px rgba(230,195,122,.35);
+  transform:translateY(-3px)}
+h2{font-family:Georgia,serif; font-size:clamp(20px,2.8vw,28px); margin-bottom:6px;
+  display:flex; align-items:center; gap:10px}
+h3{font-family:Georgia,serif; margin:16px 0 8px; font-size:18px}
+.note{color:var(--soft); font-size:14px; margin-top:10px; line-height:1.55}
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease}
+.reveal.on{opacity:1; transform:none}
+canvas{width:100%; border-radius:18px; display:block; touch-action:pan-y}
+#tip{position:fixed; z-index:99; pointer-events:none; opacity:0; transition:opacity .18s;
+  background:rgba(74,63,99,.94); color:#fff; padding:8px 12px; border-radius:12px;
+  font-size:13px; box-shadow:0 8px 24px rgba(0,0,0,.25); max-width:260px; line-height:1.45}
+.row{display:flex; align-items:center; gap:14px; margin:10px 0; padding:10px 14px;
+  border-radius:16px; background:rgba(255,255,255,.55); border:1px solid transparent; transition:.25s}
+.row:hover{border-color:var(--lav); box-shadow:0 4px 18px rgba(142,108,201,.22); transform:translateX(4px)}
+.row .name{width:210px; min-width:150px; font-weight:600}
+.barwrap{flex:1; height:16px; background:rgba(142,108,201,.12); border-radius:999px; overflow:hidden}
+.bar{height:100%; border-radius:999px; transition:width .5s ease}
+.row .val{width:190px; text-align:right; font-size:14px; white-space:nowrap}
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.chip{background:linear-gradient(135deg,rgba(179,157,219,.16),rgba(242,167,195,.16));
+  border:1px solid var(--line); border-radius:18px; padding:12px 16px; min-width:170px; transition:.25s}
+.chip:hover{box-shadow:0 6px 20px rgba(142,108,201,.3); transform:translateY(-3px); border-color:var(--gold)}
+.chip .k{font-size:12.5px; color:var(--soft)}
+.chip .v{font-size:19px; font-weight:700; margin-top:3px}
+.chip.gold .v{color:#a97b1e}
+.chip.lav .v{color:var(--lav2)}
+.chip.mint .v{color:#3e8f77}
+.chip.pink .v{color:#d4547e}
+.ent-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:14px}
+.ent{position:relative; border-radius:20px; padding:16px; color:#fff; overflow:hidden;
+  transition:.3s; cursor:default}
+.ent:hover{transform:translateY(-6px) scale(1.03); box-shadow:0 14px 30px rgba(142,108,201,.4)}
+.ent .e{font-size:30px}
+.ent .n{font-weight:700; margin:6px 0 2px}
+.ent .p{font-size:14px; opacity:.95}
+.ent .pc{font-size:12.5px; opacity:.85; margin-top:3px}
+.ent .tag{font-size:11.5px; background:rgba(255,255,255,.25); border-radius:999px;
+  padding:2px 9px; display:inline-block; margin-top:8px}
+table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:14px}
+th{background:linear-gradient(90deg,#b39ddb,#c7a6e6); color:#fff; padding:11px 8px;
+  font-weight:600; border-radius:0}
+th:first-child{border-radius:14px 0 0 0} th:last-child{border-radius:0 14px 0 0}
+td{padding:10px 8px; text-align:center; border-bottom:1px solid rgba(142,108,201,.15)}
+tbody tr{transition:.22s}
+tbody tr:hover{background:linear-gradient(90deg,rgba(230,195,122,.16),rgba(242,167,195,.16));
+  transform:scale(1.008)}
+tfoot td{font-weight:700; background:rgba(230,195,122,.18)}
+.scrollx{overflow-x:auto; border-radius:14px}
+.paths{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media(max-width:760px){.paths{grid-template-columns:1fr}}
+.path{border-radius:22px; padding:20px 22px; color:#fff; transition:.3s}
+.path:hover{transform:translateY(-5px); box-shadow:0 16px 38px rgba(0,0,0,.22)}
+.path ul{margin:10px 0 0 18px; line-height:1.65; font-size:14.5px}
+.quote{font-family:Georgia,serif; font-style:italic; font-size:16.5px; margin-top:12px;
+  background:rgba(255,255,255,.2); border-left:3px solid #fff; padding:10px 14px; border-radius:0 14px 14px 0}
+.habits{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px; margin-top:14px}
+.habit{background:rgba(255,255,255,.6); border:1px solid var(--line); border-radius:16px;
+  padding:12px 16px; transition:.25s; font-size:14.5px}
+.habit:hover{box-shadow:0 6px 20px rgba(159,220,195,.4); transform:translateX(5px); border-color:var(--mint)}
+.slider-wrap{margin:18px 4px 6px}
+input[type=range]{width:100%; height:30px; accent-color:#8e6cc9; cursor:pointer}
+.slider-labels{display:flex; justify-content:space-between; color:var(--soft); font-size:13px}
+footer{text-align:center; padding:40px 20px 10px; color:var(--soft)}
+footer .big{font-family:Georgia,serif; font-size:clamp(18px,3vw,26px);
+  background:linear-gradient(90deg,#8e6cc9,#e8699b,#c9a24d);
+  -webkit-background-clip:text; background-clip:text; color:transparent}
+.pill{display:inline-block; background:rgba(230,195,122,.28); border:1px solid var(--gold);
+  border-radius:999px; padding:3px 12px; font-size:12.5px; margin-left:8px}
+</style>
+</head>
+<body>
+<span class="petal" style="top:12%; left:4%">🌸</span>
+<span class="petal" style="top:38%; right:5%; animation-delay:-4s">🌼</span>
+<span class="petal" style="bottom:18%; left:8%; animation-delay:-8s">🌺</span>
+<div id="tip"></div>
+
+<header>
+  <div class="logo">🌸</div>
+  <h1>Как перестать беспокоиться и начать жить?<br>Переведи финансы в процентное равновесие — перестань беспокоиться и живи!</h1>
+  <p class="sub">Дайджест №2 · 40 000 ₽ · порядок в деньгах при любом доходе · здоровье дороже сроков 🕊️</p>
+</header>
+
+<nav>
+  <a href="#time">⏱️ Время</a>
+  <a href="#ruler">📏 Линейка</a>
+  <a href="#donut">🍰 Распределение</a>
+  <a href="#expenses">🏠 Расходы</a>
+  <a href="#mortgage">🏦 Ипотека</a>
+  <a href="#fun">🎡 Развлечения</a>
+  <a href="#cushion">🛡️ Подушка</a>
+  <a href="#extra">🎛 Доп. доход</a>
+  <a href="#paths">🧭 Два пути</a>
+  <a href="#table">📅 Год</a>
+</nav>
+
+<main>
+
+<section class="card reveal" id="time">
+  <h2>⏱️ Время — это деньги: 1 час, 1 день, 10 и 20 суток</h2>
+  <p>20 рабочих дней по 8 часов = <b>160 рабочих часов</b> в месяце. Доход 40 000 ₽ делим на 160 и получаем цену одного часа.</p>
+  <canvas id="timeC" style="height:280px; margin-top:14px"></canvas>
+  <p class="note">💡 Наведи курсор на полосу — увидишь цену и долю месяца. Час стоит 250 ₽ (0,6%), день — 2 000 ₽ (5%), 10 суток — 20 000 ₽ (50%), полный месяц 20 дней — 40 000 ₽ (100%).</p>
+</section>
+
+<section class="card reveal" id="ruler">
+  <h2>📏 Линейка процентного равновесия: 10 → 100%</h2>
+  <canvas id="rulerC" style="height:190px; margin-top:10px"></canvas>
+  <p class="note">💡 Каждая ступенька = 10% = 4 000 ₽. Наведи на сегмент: сколько это в рублях и в часах работы. Так любой доход раскладывается на понятные части — живёшь «в процентах», а не в страхе перед суммами.</p>
+</section>
+
+<section class="card reveal" id="donut">
+  <h2>🍰 Куда уходят 100% дохода</h2>
+  <canvas id="donutC" style="height:380px; margin-top:8px"></canvas>
+  <p class="note">💡 Наведи на сектор — в центре появится статья и её сумма. <b>«Плачу себе» идёт первым</b>: 12,5% = 1 час работы каждый день, 5 000 ₽ за 20 дней — подарок самому себе.</p>
+</section>
+
+<section class="card reveal" id="expenses">
+  <h2>🏠 Общие расходы — по строкам</h2>
+  <div class="row"><span class="name">🏠 Ипотека (20 лет)</span><div class="barwrap"><div class="bar" style="width:67%;background:linear-gradient(90deg,#8e6cc9,#c7a6e6)"></div></div><span class="val">21 000 ₽ · 52,5%</span></div>
+  <div class="row"><span class="name">🍲 Еда</span><div class="barwrap"><div class="bar" style="width:13%;background:linear-gradient(90deg,#e08f5f,#f7cfae)"></div></div><span class="val">4 000 ₽ · 10%</span></div>
+  <div class="row"><span class="name">🏡 ЖКУ</span><div class="barwrap"><div class="bar" style="width:7%;background:linear-gradient(90deg,#7fc8c0,#bfe8e2)"></div></div><span class="val">2 000 ₽ · 5%</span></div>
+  <div class="row"><span class="name">👦 Что-то ребёнку</span><div class="barwrap"><div class="bar" style="width:7%;background:linear-gradient(90deg,#5fa8d3,#a8c8e8)"></div></div><span class="val">2 000 ₽ · 5%</span></div>
+  <div class="row"><span class="name">💳 Кредиты</span><div class="barwrap"><div class="bar" style="width:3.2%;background:linear-gradient(90deg,#d4547e,#f2a7c3)"></div></div><span class="val">800 ₽ · 2%</span></div>
+  <div class="row"><span class="name">💄 Красота</span><div class="barwrap"><div class="bar" style="width:2.8%;background:linear-gradient(90deg,#e8699b,#f6bfd3)"></div></div><span class="val">600 ₽ · 1,5%</span></div>
+  <div class="row"><span class="name">🚬 Сигареты</span><div class="barwrap"><div class="bar" style="width:2.2%;background:linear-gradient(90deg,#9aa0a6,#c9ccd1)"></div></div><span class="val">400 ₽ · 1%</span></div>
+  <div class="row"><span class="name">🍺 Пиво</span><div class="barwrap"><div class="bar" style="width:1.7%;background:linear-gradient(90deg,#c9a24d,#ead9b0)"></div></div><span class="val">200 ₽ · 0,5%</span></div>
+  <div class="row"><span class="name">🛒 Покупка в вирт. магазине</span><div class="barwrap"><div class="bar" style="width:1.7%;background:linear-gradient(90deg,#8fbf9f,#cfe8d6)"></div></div><span class="val">200 ₽ · 0,5%</span></div>
+  <div class="row" style="background:rgba(230,195,122,.22)"><span class="name"><b>Итого обязательные</b></span><div class="barwrap"><div class="bar" style="width:100%;background:linear-gradient(90deg,#c9a24d,#e6c37a)"></div></div><span class="val"><b>31 200 ₽ · 78%</b></span></div>
+  <p class="note">Дальше остаётся 22% (8 800 ₽): развлечения 4%, подушка 3%, инвестиции 1%, помощь родным 1,5% — и «плачу себе» 12,5%, которое стоит особняком. Итого 100% ✅</p>
+</section>
+
+<section class="card reveal" id="mortgage">
+  <h2>🏦 Ипотека — самый большой расход <span class="pill">21 000 ₽ × 240 месяцев</span></h2>
+  <div class="chips" id="mortChips"></div>
+  <canvas id="mortC" style="height:330px; margin-top:16px"></canvas>
+  <p class="note">📉 График остатка долга по месяцам: фиолетовая линия — обычный платёж 20 лет, золотая — с досрочными погашениями из доп. дохода (ползунок в разделе «Доп. доход»). Наведи на график — увидишь остаток на конкретном месяце. Переплата при 20 годах почти равна самой стоимости кредита — поэтому досрочные платежи так ценны.</p>
+</section>
+
+<section class="card reveal" id="fun">
+  <h2>🎡 Развлечения — цена и доля месяца</h2>
+  <p>Ежемесячный бюджет развлечений — <b>4% = 1 600 ₽</b>. Крупные события — раз в квартал, за счёт накопленного остатка.</p>
+  <div class="ent-grid" id="entGrid"></div>
+</section>
+
+<section class="card reveal" id="cushion">
+  <h2>🛡️ Подушка безопасности</h2>
+  <p>Цель — <b>три месячных дохода = 120 000 ₽</b>. Откладываем 3% (1 200 ₽) + весь остаток от бюджета развлечений.</p>
+  <div class="barwrap" style="height:22px; margin:16px 0 6px"><div class="bar" id="cushBar" style="width:16%;background:linear-gradient(90deg,#7fc8c0,#9fdcc3)"></div></div>
+  <p class="note" id="cushNote"></p>
+</section>
+
+<section class="card reveal" id="extra">
+  <h2>🎛 Дополнительный доход — живая механика</h2>
+  <p>Бывают месяцы с премией, фрилансом или подработкой. Подвинь ползунок — и всё пересчитается: ипотека, подушка, акции, развлечения.</p>
+  <div class="slider-wrap">
+    <input type="range" id="extraR" min="0" max="40000" step="5000" value="10000">
+    <div class="slider-labels"><span>0 ₽</span><span>20 000 ₽</span><span>40 000 ₽</span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="note">Доп. доход распределяется автоматически: <b>40%</b> — досрочное погашение ипотеки, <b>25%</b> — подушка, <b>15%</b> — инвестиции, <b>10%</b> — развлечения, <b>10%</b> — помощь родным. Район доп. дохода можно менять хоть каждый месяц — система выдержит.</p>
+</section>
+
+<section class="card reveal" id="paths">
+  <h2>🧭 Два пути психологии: спокойный и выгорающий</h2>
+  <div class="paths">
+    <div class="path" style="background:linear-gradient(135deg,#5f9ea0,#7fc8c0)">
+      <div style="font-size:34px">🌿</div>
+      <h3 style="color:#fff">Путь 1. Спокойная жизнь · 5/2</h3>
+      <ul>
+        <li>Зарплата 40 000 ₽, здоровье сохраняем</li>
+        <li>Живём на то, что есть, — в процентном равновесии</li>
+        <li>Правильное питание, нормы потребления, понимание постов</li>
+        <li>Постепенно развиваемся и ищем работу по душе с большим доходом</li>
+        <li>Развитие духовности и творчества</li>
+      </ul>
+      <div class="quote">«Ты то, что ты ешь — и в физическом, и в духовном плане»</div>
+      <p style="margin-top:12px;font-size:14px">Ипотека: обычные 20 лет, зато силы на семью и рост.</p>
+    </div>
+    <div class="path" style="background:linear-gradient(135deg,#c76b4a,#e8966b)">
+      <div style="font-size:34px">🔥</div>
+      <h3 style="color:#fff">Путь 2. Ритм выгорания · 2/2 и две работы</h3>
+      <ul>
+        <li>Две работы по 40 000 ₽ = 80 000 ₽/мес</li>
+        <li>Денег вдвое больше — и усталости вдвое больше</li>
+        <li>Это имеющаяся возможность, но не обязанность</li>
+        <li>Человеку 44 года: здоровье уйдёт первым, а платить — 20 лет</li>
+      </ul>
+      <p style="margin-top:12px;font-size:14px" id="path2num"></p>
+      <p style="margin-top:8px;font-size:14px"><b>Честный итог:</b> путь 2 гасит ипотеку быстрее, но «менять здоровье на деньги» — сделка с проигрышным курсом. Разумный гибрид: спокойный ритм + подработка по желанию на 5–10 часов, когда есть силы.</p>
+    </div>
+  </div>
+  <h3>✨ Максимум хорошего от спокойного ритма — привычки, чтобы жить и радоваться, а не расплачиваться здоровьем</h3>
+  <div class="habits">
+    <div class="habit">😴 Режим сна: ложиться и вставать в одно время — восстановление дешевле любых лекарств</div>
+    <div class="habit">🥗 Правильное питание и осознанные посты — тело и дух чистятся одновременно</div>
+    <div class="habit">🚶 Ежедневные прогулки и лёгкий спорт — 30 минут в день держат сердце молодым</div>
+    <div class="habit">📚 Чтение и обучение 30 минут в день — за год это десятки книг и новый навык</div>
+    <div class="habit">🎨 Творчество и духовная практика — то, что наполняет, а не выжигает</div>
+    <div class="habit">👨‍👩‍👧 Время с семьёй и ребёнком — главный «актив», который нельзя купить потом</div>
+    <div class="habit">🧘 Спокойный ум принимает лучшие финансовые решения — меньше импульсивных трат</div>
+    <div class="habit">🔍 Поиск работы по душе в спокойном темпе — карьера растёт, а не сгорает</div>
+    <div class="habit">💚 Здоровье в 44 года — главный капитал: оно оплачивает все будущие проценты жизни</div>
+  </div>
+</section>
+
+<section class="card reveal" id="table">
+  <h2>📅 Таблица года: 12 месяцев процентного равновесия</h2>
+  <p>Каждый месяц — одно новое развлечение. Остаток бюджета развлечений уходит в подушку, крупные события «отъедают» накопленное.</p>
+  <div class="scrollx">
+  <table id="yearT">
+    <thead><tr>
+      <th>📅 Месяц</th><th>💜 Плачу себе</th><th>🏠 Обязательные</th>
+      <th>🎡 Развлечение</th><th>🛡️ Подушка</th><th>📈 Инвестиции</th><th>🎁 Помощь родным</th>
+    </tr></thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+  </table>
+  </div>
+</section>
+
+<footer>
+  <p class="big">Переведи финансы в процентное равновесие — перестань беспокоиться и живи! 🌸</p>
+  <p style="margin-top:10px;font-size:13px">Ставка ипотеки для расчётов — 8% годовых (подобрана по платежу 21 000 ₽ на 20 лет). Все суммы — пример распределения, не финансовая рекомендация.</p>
+</footer>
+
+</main>
+
+<script>
+const INCOME=40000, HOUR=250, DAYPAY=2000;
+const R=0.08/12, N0=240, PAY=21000;
+const PRINC = PAY*(1-Math.pow(1+R,-N0))/R;   // тело ипотеки ≈ 2,51 млн
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const tip=document.getElementById('tip');
+function showTip(x,y,html){tip.innerHTML=html;tip.style.left=(x+14)+'px';tip.style.top=(y+14)+'px';tip.style.opacity=1;}
+function hideTip(){tip.style.opacity=0;}
+function fit(c){const d=window.devicePixelRatio||1,r=c.getBoundingClientRect();
+  c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return {x, W:r.width, H:r.height};}
+function rr(x,X,Y,W,H,R2){x.beginPath();x.moveTo(X+R2,Y);x.arcTo(X+W,Y,X+W,Y+H,R2);x.arcTo(X+W,Y+H,X,Y+H,R2);x.arcTo(X,Y+H,X,Y,R2);x.arcTo(X,Y,X+W,Y,R2);x.closePath();}
+function payoffMonths(A){ if(A<=PRINC*R) return 0;
+  return Math.ceil(-Math.log(1-PRINC*R/A)/Math.log(1+R)); }
+function balanceSeries(A){ let b=PRINC,arr=[b],n=0;
+  while(b>0.5&&n<600){ b=b*(1+R)-A; if(b<0)b=0; arr.push(b); n++; } return arr; }
+
+/* ---------- 1. Время — деньги ---------- */
+const TIME=[['1 час работы',250,0.625],['1 день · 8 часов',2000,5],['10 суток',20000,50],['20 дней · месяц',40000,100]];
+const TIMEC=['#c7a6e6','#f2a7c3','#9fdcc3','#e6c37a'];
+function drawTime(hi=-1){ const {x,W,H}=fit(document.getElementById('timeC'));
+  x.clearRect(0,0,W,H); const padL=190,padR=70,w=W-padL-padR,y0=24,bh=44,gap=22;
+  TIME.forEach((t,i)=>{ const y=y0+i*(bh+gap);
+    const wpx=Math.max(w*t[2]/100,26);
+    x.fillStyle=hi===i?'#8e6cc9':TIMEC[i]; rr(x,padL,y,wpx,bh,14); x.fill();
+    x.fillStyle='#4a3f63'; x.font='600 14px Segoe UI'; x.textAlign='left';
+    x.fillText(t[0],10,y+bh/2+5);
+    x.fillStyle='#4a3f63'; x.font='bold 14px Segoe UI'; x.textAlign='left';
+    x.fillText(fmt(t[1])+' ₽ · '+t[2].toLocaleString('ru-RU')+'%', padL+wpx+10, y+bh/2+5);
+  });
+}
+document.getElementById('timeC').addEventListener('mousemove',e=>{
+  const c=e.target,r=c.getBoundingClientRect(),my=e.clientY-r.top;
+  const idx=Math.min(3,Math.max(0,Math.floor((my-24)/66)));
+  drawTime(idx); showTip(e.clientX,e.clientY,
+    '<b>'+TIME[idx][0]+'</b><br>'+fmt(TIME[idx][1])+' ₽ · '+TIME[idx][2].toLocaleString('ru-RU')+'% месяца<br>≈ '+(TIME[idx][1]/250===1?'1 час':Math.round(TIME[idx][1]/250)+' часов работы'));
+});
+document.getElementById('timeC').addEventListener('mouseleave',()=>{drawTime();hideTip();});
+
+/* ---------- 2. Линейка 10–100% ---------- */
+const SEGC=['#b39ddb','#f2a7c3','#9fdcc3','#e6c37a','#cbb3e8','#f6bfd3','#bfe8e2','#ead9b0','#d8bfe8','#c9a24d'];
+function drawRuler(hi=-1){ const {x,W,H}=fit(document.getElementById('rulerC'));
+  x.clearRect(0,0,W,H); const pad=26,w=W-2*pad,y0=H*0.34,bh=52;
+  for(let i=0;i<10;i++){ const sx=pad+w*i/10, sw=w/10, act=i===hi;
+    x.fillStyle=act?'#8e6cc9':SEGC[i]; rr(x,sx+2,y0,sw-4,bh,12); x.fill();
+    x.fillStyle=act?'#fff':'#4a3f63'; x.font='bold 13px Segoe UI'; x.textAlign='center';
+    x.fillText(((i+1)*10)+'%',sx+sw/2,y0+bh/2+5);
+  }
+  x.fillStyle='#7a6f96'; x.font='12px Segoe UI';
+  x.textAlign='left'; x.fillText('0%',pad,y0+bh+20);
+  x.textAlign='right'; x.fillText('100% = 40 000 ₽',pad+w,y0+bh+20);
+}
+document.getElementById('rulerC').addEventListener('mousemove',e=>{
+  const c=e.target,r=c.getBoundingClientRect(),mx=e.clientX-r.left;
+  const pad=26,w=r.width-2*pad, i=Math.min(9,Math.max(0,Math.floor((mx-pad)/ (w/10))));
+  drawRuler(i); const rub=(i+1)*4000;
+  showTip(e.clientX,e.clientY,'<b>'+((i+1)*10)+'%</b> = '+fmt(rub)+' ₽<br>≈ '+Math.round(rub/250)+' часов работы');
+});
+document.getElementById('rulerC').addEventListener('mouseleave',()=>{drawRuler();hideTip();});
+
+/* ---------- 3. Донат ---------- */
+const EXP=[
+ ['💜 Плачу себе',12.5,'#8e6cc9'],
+ ['🏠 Ипотека',52.5,'#6a4fa3'],
+ ['🍲 Еда',10,'#e08f5f'],
+ ['🏡 ЖКУ',5,'#7fc8c0'],
+ ['👦 Ребёнку',5,'#5fa8d3'],
+ ['💳 Кредиты',2,'#d4547e'],
+ ['💄 Красота',1.5,'#e8699b'],
+ ['🚬 Сигареты',1,'#9aa0a6'],
+ ['🍺 Пиво',0.5,'#c9a24d'],
+ ['🛒 Вирт. магазин',0.5,'#8fbf9f'],
+ ['🎡 Развлечения',4,'#c9a24d'],
+ ['🛡️ Подушка',3,'#4fa88f'],
+ ['📈 Инвестиции',1,'#5fa8d3'],
+ ['🎁 Помощь родным',1.5,'#c76b8a']
+];
+let dHover=-1;
+function drawDonut(){ const {x,W,H}=fit(document.getElementById('donutC'));
+  x.clearRect(0,0,W,H);
+  const cx=W*0.30, cy=H/2, rad=Math.min(W*0.26,H*0.42), irad=rad*0.62;
+  let a=-Math.PI/2;
+  EXP.forEach((s,i)=>{ const sw=s[1]/100*Math.PI*2, act=i===dHover;
+    x.beginPath(); x.moveTo(cx,cy); x.arc(cx,cy,act?rad*1.04:rad,a,a+sw); x.closePath();
+    x.fillStyle=s[2]; x.globalAlpha=act?1:0.9; x.fill(); x.globalAlpha=1;
+    x.strokeStyle='#fff'; x.lineWidth=2; x.stroke();
+    a+=sw;
+  });
+  x.fillStyle='#4a3f63'; x.textAlign='center';
+  if(dHover>=0){ const s=EXP[dHover];
+    x.font='600 13px Segoe UI'; x.fillText(s[0],cx,cy-18);
+    x.font='bold 22px Georgia'; x.fillText(s[1].toLocaleString('ru-RU')+'%',cx,cy+6);
+    x.font='13px Segoe UI'; x.fillStyle='#7a6f96';
+    x.fillText(fmt(INCOME*s[1]/100)+' ₽',cx,cy+26);
+  } else {
+    x.font='bold 24px Georgia'; x.fillText('100%',cx,cy-2);
+    x.font='14px Segoe UI'; x.fillStyle='#7a6f96'; x.fillText('40 000 ₽',cx,cy+22);
+  }
+  // легенда
+  const lx=W*0.58; let ly=Math.max(20,(H-EXP.length*24)/2);
+  x.textAlign='left';
+  EXP.forEach((s,i)=>{ const act=i===dHover;
+    x.fillStyle=s[2]; rr(x,lx,ly+3,14,14,4); x.fill();
+    x.fillStyle=act?'#8e6cc9':'#4a3f63'; x.font=(act?'bold ':'')+'13.5px Segoe UI';
+    x.fillText(s[0]+' — '+s[1].toLocaleString('ru-RU')+'% · '+fmt(INCOME*s[1]/100)+' ₽',lx+22,ly+15);
+    ly+=24;
+  });
+}
+document.getElementById('donutC').addEventListener('mousemove',e=>{
+  const c=e.target,r=c.getBoundingClientRect(),cx=r.width*0.30,cy=r.height/2;
+  const dx=e.clientX-r.left-cx, dy=e.clientY-r.top-cy, rad=Math.min(r.width*0.26,r.height*0.42);
+  let dHover=-1;
+  if(Math.hypot(dx,dy)<=rad*1.1){ let ang=Math.atan2(dy,dx); if(ang<-Math.PI/2)ang+=Math.PI*2;
+    let a=-Math.PI/2, acc=0;
+    for(let i=0;i<EXP.length;i++){ acc+=EXP[i][1]/100*Math.PI*2;
+      if(ang<=acc){dHover=i;break;} }
+  }
+  drawDonut();
+  if(dHover>=0) showTip(e.clientX,e.clientY,'<b>'+EXP[dHover][0]+'</b><br>'+EXP[dHover][1].toLocaleString('ru-RU')+'% · '+fmt(INCOME*EXP[dHover][1]/100)+' ₽');
+  else hideTip();
+});
+document.getElementById('donutC').addEventListener('mouseleave',()=>{dHover=-1;drawDonut();hideTip();});
+
+/* ---------- 4. Ипотека ---------- */
+function drawMort(){ const {x,W,H}=fit(document.getElementById('mortC'));
+  x.clearRect(0,0,W,H);
+  const A=PAY+EXTRA*0.4, cur=balanceSeries(A), base=balanceSeries(PAY);
+  const maxX=Math.max(N0,cur.length), padL=64,padR=16,padT=14,padB=32;
+  const w=W-padL-padR,h=H-padT-padB, maxY=PRINC;
+  const X=i=>padL+w*i/maxX, Y=b=>padT+h*(1-b/maxY);
+  // сетка
+  x.strokeStyle='rgba(142,108,201,.18)'; x.fillStyle='#7a6f96'; x.font='11px Segoe UI'; x.textAlign='right';
+  for(let k=0;k<=5;k++){ const v=maxY*k/5, yy=Y(v);
+    x.beginPath(); x.moveTo(padL,yy); x.lineTo(W-padR,yy); x.stroke();
+    x.fillText((v/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн',padL-6,yy+4);
+  }
+  x.textAlign='center';
+  for(let yr=0;yr<=20;yr+=5){ const mIdx=Math.min(maxX-1,Math.round(yr*12));
+    x.fillText(yr+' лет',X(mIdx),H-8); }
+  function area(series,color){ if(series.length<2)return;
+    x.beginPath(); x.moveTo(X(0),Y(series[0]));
+    series.forEach((b,i)=>x.lineTo(X(i),Y(b)));
+    x.lineTo(X(series.length-1),Y(0)); x.lineTo(X(0),Y(0)); x.closePath();
+    const g=x.createLinearGradient(0,padT,0,H-padB);
+    g.addColorStop(0,color+'55'); g.addColorStop(1,color+'08');
+    x.fillStyle=g; x.fill();
+    x.beginPath(); series.forEach((b,i)=>i?x.lineTo(X(i),Y(b)):x.moveTo(X(i),Y(b)));
+    x.strokeStyle=color; x.lineWidth=2.5; x.stroke();
+  }
+  area(base,'#8e6cc9'); area(cur,'#c9a24d');
+  // легенда
+  x.font='12.5px Segoe UI'; x.textAlign='left';
+  x.fillStyle='#8e6cc9'; rr(x,padL+6,padT+2,12,12,3); x.fill(); x.fillStyle='#4a3f63';
+  x.fillText('базовый платёж 20 лет',padL+24,padT+12);
+  x.fillStyle='#c9a24d'; rr(x,padL+220,padT+2,12,12,3); x.fill(); x.fillStyle='#4a3f63';
+  x.fillText('с досрочными платежами: '+fmt(A)+' ₽/мес',padL+238,padT+12);
+}
+let mortHover=-1;
+document.getElementById('mortC').addEventListener('mousemove',e=>{
+  const c=e.target,r=c.getBoundingClientRect();
+  const A=PAY+EXTRA*0.4, cur=balanceSeries(A), base=balanceSeries(PAY);
+  const maxX=Math.max(N0,cur.length),padL=64,w=r.width-padL-16;
+  const i=Math.min(maxX-1,Math.max(0,Math.round((e.clientX-r.left-padL)/w*maxX)));
+  mortHover=i; drawMort();
+  const b0=base[Math.min(i,base.length-1)], b1=cur[Math.min(i,cur.length-1)];
+  showTip(e.clientX,e.clientY,'Месяц '+(i+1)+' (год '+Math.ceil((i+1)/12)+')<br>База: '+fmt(b0)+' ₽<br>С доср.: '+fmt(b1)+' ₽');
+});
+document.getElementById('mortC').addEventListener('mouseleave',()=>{mortHover=-1;drawMort();hideTip();});
+document.getElementById('mortChips').innerHTML =
+ '<div class="chip lav"><div class="k">Платёж</div><div class="v">21 000 ₽/мес</div></div>'
++'<div class="chip lav"><div class="k">Срок</div><div class="v">20 лет · 240 мес.</div></div>'
++'<div class="chip pink"><div class="k">Тело кредита (расчёт)</div><div class="v">≈ '+fmt(PRINC/1e6*100)/100+' млн ₽</div></div>'
++'<div class="chip gold"><div class="k">Переплата за 20 лет</div><div class="v">≈ '+fmt((PAY*240-PRINC)/1e6*100)/100+' млн ₽</div></div>'
++'<div class="chip mint"><div class="k">Всего выплатим</div><div class="v">≈ 5,04 млн ₽</div></div>';
+
+/* ---------- 5. Развлечения ---------- */
+const ENT=[
+ ['🧖','Баня',1500,'раз в месяц'],
+ ['🎬','Кино',800,'бюджетно и душевно'],
+ ['🖼️','Музей',500,'совсем недорого'],
+ ['🎭','Театр',1200,'культурный вечер'],
+ ['🎳','Боулинг',1200,'активный вечер'],
+ ['🚤','Теплоход по речке',1000,'летняя романтика'],
+ ['🚆','Поездка в другой город',3500,'раз в квартал'],
+ ['🎪','Цирк',1000,'семейный выход'],
+ ['💆','Массаж',1500,'восстановление'],
+ ['🎯','Тир / прокат машины',2500,'хобби-день'],
+ ['💆‍♀️','Спа',3000,'раз в квартал'],
+ ['🤝','Благотворительность',1500,'душевная трата'],
+ ['🎰','Казино',2500,'⚠️ риск уйти в минус — только осознанно и в пределах суммы']
+];
+document.getElementById('entGrid').innerHTML = ENT.map(t=>{
+ const pc=(t[2]/INCOME*100).toLocaleString('ru-RU',{maximumFractionDigits:1});
+ return '<div class="ent" style="background:linear-gradient(135deg,'+(t[2]>=3000?'#8e6cc9,#b98fd6':t[2]>=1500?'#c76b8a,#e896b0':'#4fa88f,#7fc8a0')+')">'
+  +'<div class="e">'+t[0]+'</div><div class="n">'+t[1]+'</div>'
+  +'<div class="p">'+fmt(t[2])+' ₽ · ≈'+pc+'% месяца</div>'
+  +'<div class="tag">'+t[3]+'</div></div>';
+}).join('');
+
+/* ---------- 6. Подушка ---------- */
+(function(){ const baseCush=1200, goal=INCOME*3;
+ const months=Math.ceil(goal/baseCush);
+ document.getElementById('cushNote').innerHTML='При базовом сценарии откладываем <b>1 200 ₽/мес (3%) + остаток развлечений ≈ 1 900 ₽ в среднем</b> → цель 120 000 ₽ соберётся примерно за <b>'+months+' месяцев</b>. С доп. доходом (см. ниже) — в разы быстрее. Подушка — это спокойный сон, а не «сгоревшие деньги». 🌙';
+})();
+
+/* ---------- 7. Доп. доход ---------- */
+let EXTRA=10000;
+function recalc(){ EXTRA=+document.getElementById('extraR').value;
+  const A=PAY+EXTRA*0.4, n=payoffMonths(A);
+  const cushM=1200+EXTRA*0.25, invM=400+EXTRA*0.15;
+  const funM=1600+EXTRA*0.10, relM=600+EXTRA*0.10;
+  const baseInt=PAY*N0-PRINC, newInt=A*n-PRINC, saved=baseInt-newInt;
+  document.getElementById('chips').innerHTML=
+   '<div class="chip lav"><div class="k">Доп. доход</div><div class="v">+'+fmt(EXTRA)+' ₽</div></div>'
+  +'<div class="chip pink"><div class="k">Ипотека погасится через</div><div class="v">'+(n?(n/12).toFixed(1)+' лет ('+n+' мес.)':'мгновенно!')+'</div></div>'
+  +'<div class="chip gold"><div class="k">Экономия на переплате</div><div class="v">'+fmt(saved)+' ₽</div></div>'
+  +'<div class="chip mint"><div class="k">Подушка/мес</div><div class="v">'+fmt(cushM)+' ₽ → цель за '+Math.ceil(120000/cushM)+' мес.</div></div>'
+  +'<div class="chip lav"><div class="k">Акции Сбера/мес</div><div class="v">≈ '+Math.floor(invM/300)+' шт ('+fmt(invM)+' ₽)</div></div>'
+  +'<div class="chip pink"><div class="k">Развлечения/мес</div><div class="v">'+fmt(funM)+' ₽</div></div>'
+  +'<div class="chip gold"><div class="k">Помощь родным/мес</div><div class="v">'+fmt(relM)+' ₽</div></div>';
+  drawMort();
+}
+document.getElementById('extraR').addEventListener('input',recalc);
+
+/* ---------- 8. Два пути ---------- */
+(function(){ const A2=PAY+40000*0.4, n2=payoffMonths(A2);
+ const saved2=(PAY*240-PRINC)-(A2*n2-PRINC);
+ document.getElementById('path2num').innerHTML='Математика: ипотека вместо 20 лет закроется за <b>'+(n2/12).toFixed(1)+' лет</b>, экономия на переплате ≈ <b>'+fmt(saved2)+' ₽</b>. Но это 20 лет двойных смен — вопрос: успеешь ли ты насладиться выигрышем?';
+})();
+
+/* ---------- 9. Таблица года ---------- */
+const MON=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const FUNM=[['🧖 Баня',1500],['🎬 Кино',800],['🖼️ Музей',500],['🎭 Театр',1200],['🎳 Боулинг',1200],['🚤 Теплоход',1000],['🚆 Другой город',3500],['🎪 Цирк',1000],['💆 Массаж',1500],['🎯 Тир',1200],['💆‍♀️ Спа',3000],['🤝 Благотворительность',1500]];
+(function(){
+ const FUNB=1600, MAND=31200, SELF=5000, INV=400, REL=600;
+ let cum=0, totFun=0, totCush=0;
+ const rows=[], foot=[];
+ for(let i=0;i<12;i++){ const e=FUNM[i][1], resid=FUNB-e;
+   const cush=1200+resid; cum+=cush; totFun+=e; totCush+=cush;
+   rows.push('<tr><td><b>'+MON[i]+'</b></td>'
+    +'<td>12,5%<br>5 000 ₽</td>'
+    +'<td>78%<br>31 200 ₽</td>'
+    +'<td>'+FUNM[i][0]+'<br>'+fmt(e)+' ₽ ('+(e/INCOME*100).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%)</td>'
+    +'<td>'+(cush>=0?'+':'')+fmt(cush)+' ₽<br>накоплено: '+fmt(cum)+' ₽</td>'
+    +'<td>1%<br>400 ₽ · 1 акция</td>'
+    +'<td>1,5%<br>600 ₽</td></tr>');
+ }
+ foot.push('<tr><td>ИТОГО</td><td>60 000 ₽</td><td>374 400 ₽</td><td>'+fmt(totFun)+' ₽</td><td>+'+fmt(totCush)+' ₽ за год</td><td>4 800 ₽ · 16 акций</td><td>7 200 ₽</td></tr>');
+ document.querySelector('#yearT tbody').innerHTML=rows.join('');
+ document.querySelector('#yearT tfoot').innerHTML=foot.join('');
+})();
+
+/* ---------- анимации и запуск ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('on'); }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function redrawAll(){ drawTime(); drawRuler(); drawDonut(); drawMort(); recalc(); }
+window.addEventListener('resize',redrawAll);
+redrawAll();
+</script>
+</body>
+</html>
