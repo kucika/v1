@@ -3,209 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Видеокурс — плеер</title>
+<title>Видеоуроки — Кокорев Инвест</title>
 <style>
-  :root { --bg:#14161c; --card:#1e2230; --line:#2c3145; --tx:#e8eaf2; --mut:#98a0b5; --acc:#4f8cff; --bad:#ff6b6b; --ok:#4fd08a; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--tx); font:16px/1.5 "Segoe UI",Arial,sans-serif; }
-  .wrap { max-width:900px; margin:0 auto; padding:24px 16px 40px; }
-  h1 { font-size:22px; margin:0 0 4px; }
-  .sub { color:var(--mut); font-size:14px; margin-bottom:20px; }
-  .item { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; cursor:pointer; transition:border-color .15s; }
-  .item:hover { border-color:var(--acc); }
-  .item .num { display:inline-block; min-width:34px; color:var(--acc); font-weight:600; }
-  .item .st { float:right; color:var(--mut); font-size:13px; }
-  .item.playing { border-color:var(--ok); }
-  .item.open { background:#242a3d; }
-  .player { display:none; margin:16px 0; background:#000; border-radius:12px; overflow:hidden; }
-  .player video { width:100%; display:block; max-height:70vh; }
-  .diag { margin-top:28px; background:#0d0f14; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font:13px/1.55 Consolas,monospace; max-height:260px; overflow-y:auto; white-space:pre-wrap; word-break:break-word; }
-  .diag .info { color:#9ecbff; } .diag .bad { color:var(--bad); } .diag .ok { color:var(--ok); } .diag .muted { color:var(--mut); }
-  a { color:var(--acc); }
-  button.mini { background:var(--card); color:var(--tx); border:1px solid var(--line); border-radius:8px; padding:4px 10px; cursor:pointer; font-size:13px; }
-  button.mini:hover { border-color:var(--acc); }
+  :root{
+    --bg:#0e1420; --panel:#161e2e; --line:#26314a; --text:#e8eef7;
+    --dim:#93a3bd; --accent:#ffd166; --ok:#5dd39e; --bad:#ef6b73; --info:#7fb3ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Georgia,'Times New Roman',serif}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:1.7em;margin:.2em 0 .1em;color:var(--accent)}
+  .sub{color:var(--dim);margin-bottom:22px}
+  .lesson{display:flex;align-items:center;gap:10px;padding:13px 16px;margin:8px 0;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:.15s}
+  .lesson:hover{border-color:var(--accent);transform:translateX(3px)}
+  .lesson .n{color:var(--accent);min-width:34px;font-weight:bold}
+  .lesson.active{border-color:var(--accent)}
+  #playerBox{display:none;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  video{width:100%;border-radius:8px;background:#000;min-height:300px}
+  #dpanel{margin-top:26px;background:#0b101a;border:1px dashed var(--line);border-radius:10px;padding:14px}
+  #dpanel h3{margin:0 0 8px;font-size:.95em;color:var(--dim);letter-spacing:.06em}
+  #dlog{font:13px/1.6 monospace;white-space:pre-wrap;word-break:break-all}
+  .d-ok{color:var(--ok)} .d-bad{color:var(--bad)} .d-info{color:var(--info)} .d-mut{color:#5a6a85}
+  .dopen{margin-left:10px;font:14px sans-serif}
+  .dopen a{color:var(--info)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Видеокурс — плеер</h1>
-  <div class="sub">Нажмите на урок — страница сама достанет прямую ссылку из Облака и запустит видео.</div>
-  <div id="list"></div>
-  <div class="player"><video id="v" controls preload="auto"></video></div>
-  <div class="diag" id="diag"><span class="muted">=== ДИАГНОСТИКА ===</span></div>
+  <h1>Видеоуроки</h1>
+  <div class="sub">Нажмите на урок — видео откроется здесь же. Внизу — панель диагностики.</div>
+
+  <div id="lessons"></div>
+
+  <div id="playerBox">
+    <video id="player" controls playsinline></video>
+  </div>
+
+  <div id="dpanel">
+    <h3>=== ДИАГНОСТИКА ===</h3>
+    <div id="dlog"></div>
+  </div>
 </div>
+
 <script>
-// ============================================================
-// НАСТРОЙКИ: при необходимости поправьте имена файлов ниже.
-// "file" — точное имя файла в Облаке вместе с расширением.
-// ============================================================
-var VIDEOS = [
-  { num: "00", title: "Основы финансовой грамотности", web: "D537/38DpWxh7W", file: "00.mp4" },
-  { num: "01", title: "40 лет",                        web: "CuCy/Zq8ejBGJe", file: "01.mp4" },
-  { num: "02", title: "Схема 100 рублей",              web: "DSHs/Es5rPqaVz", file: "02.mp4" },
-  { num: "03", title: "Измени свои финансы навсегда",  web: "hzZc/61rHt7Tuf", file: "03.mp4" },
-  { num: "04", title: "Как перестать терять деньги",   web: "X3Fi/Y2QjfSW3c", file: "04.mp4" },
-  { num: "05", title: "Как выбрать акции",             web: "Miqe/G3TRKzZSC", file: "05.mp4" },
-  { num: "06", title: "Как жить на дивиденды",         web: "qTy7/Hk6XoQgnn", file: "06.mp4" }
+/* ============================================================
+   СПИСОК УРОКОВ. Единственное место, которое нужно править:
+   впишите в каждую строку ссылку "поделиться" из Облака Mail.ru
+   (меню файла -> Поделиться -> Скопировать ссылку).
+   ============================================================ */
+const LESSONS = [
+  { name:"Урок 00 — Основы финансовой грамотности", url:"https://cloud.mail.ru/public/D537/38DpWxh7W" },
+  { name:"Урок 01 — 40 лет",                        url:"" },
+  { name:"Урок 02 — Схема 100 рублей",              url:"" }
+  // при желании добавьте: { name:"Урок 03 — ...", url:"https://cloud.mail.ru/public/..." },
 ];
 
-// ---------- Диагностика ----------
-var diag = document.getElementById("diag");
-function log(kind, text) {
-  var s = document.createElement("span");
-  s.className = kind;
-  s.textContent = "[" + kind.toUpperCase() + "] " + text + "\n";
-  diag.appendChild(s);
-  diag.scrollTop = diag.scrollHeight;
+/* ---------- диагностика ---------- */
+const dlog = document.getElementById('dlog');
+function d(text, cls){
+  const colors = {ok:'d-ok', bad:'d-bad', info:'d-info', mut:'d-mut'};
+  const span = document.createElement('span');
+  span.className = colors[cls] || 'd-info';
+  span.textContent = text + '\n';
+  dlog.appendChild(span);
+  dlog.parentElement.scrollIntoView({behavior:'smooth', block:'end'});
 }
+d('[OK] Страница открыта с адреса ' + location.protocol + '//' + location.host, 'ok');
 
-// ---------- Прокси без ключей ----------
-var PROXIES = [
-  { name: "cors.dev",   wrap: function(u){ return "https://proxy.cors.dev/" + u; } },
-  { name: "codetabs",   wrap: function(u){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); } },
-  { name: "allorigins", wrap: function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); } },
-  { name: "cors.eu.org",wrap: function(u){ return "https://cors.eu.org/" + u; } }
+/* ---------- прокси для обхода CORS ---------- */
+const PROXIES = [
+  { name:'codetabs',   make:u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u) },
+  { name:'cors.dev',   make:u => 'https://cors.dev/?url=' + encodeURIComponent(u) },
+  { name:'allorigins', make:u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u) },
+  { name:'cors.eu.org',make:u => 'https://cors.eu.org/' + u }
 ];
 
-async function proxiedFetch(url, tag) {
-  for (var i = 0; i < PROXIES.length; i++) {
-    var p = PROXIES[i];
-    log("info", "Прокси " + (i+1) + " (" + p.name + ") для " + tag);
-    try {
-      var r = await fetch(p.wrap(url), { cache: "no-store" });
-      if (!r.ok) { log("bad", "HTTP " + r.status); continue; }
-      var t = await r.text();
-      if (t.length < 10) { log("bad", "Пустой ответ"); continue; }
-      log("ok", "Получено " + t.length + " символов");
-      return t;
-    } catch(e) {
-      log("bad", "Ошибка сети: " + e.message);
+async function fetchThroughProxies(url, label){
+  for (const p of PROXIES){
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    d('[Шаг] ' + label + ' через прокси ' + p.name + ' …', 'info');
+    try{
+      const r = await fetch(p.make(url), {signal:ctrl.signal, redirect:'follow'});
+      clearTimeout(timer);
+      const text = await r.text();
+      d('      Ответ ' + p.name + ': HTTP ' + r.status + ', длина ' + text.length + ' символов', 'ok');
+      if (r.ok && text.length > 100) return text;
+      d('      Ответ пустой или с ошибкой, пробуем следующий прокси', 'bad');
+    }catch(e){
+      clearTimeout(timer);
+      d('      ОШИБКА ' + p.name + ': ' + (e.name === 'AbortError' ? 'таймаут 20 сек, сервер не ответил' : e.message), 'bad');
     }
   }
-  throw new Error("ни один прокси не ответил");
+  return null;
 }
 
-// ---------- Разбор страницы Облака ----------
-function extractCdn(html) {
-  // dispatcher.weblink_get в разных форматах
-  var m = html.match(/"weblink_get"\s*:\s*\[\s*\[\s*\{\s*"url"\s*:\s*"([^"]+)"/);
-  if (m) return m[1];
-  m = html.match(/"weblink_get"\s*:\s*\[\s*"([^"]+)"/);
-  if (m) return m[1];
-  m = html.match(/https?:\\?\/\\?\/[a-z0-9-]+\.cloud\.mail\.ru/i);
-  return m ? m[0].replace(/\\/g, "") : null;
-}
-function extractWeblink(html) {
-  var m = html.match(/"weblink"\s*:\s*"([^"]+)"/);
+/* ---------- извлечение адреса CDN из страницы Облака ---------- */
+function extractWeblinkGet(html){
+  // варианты формата cloudSettings: массив строк или объект {url:...}
+  let m = html.match(/"weblink_get"\s*:\s*\[\s*"([^"]+)"/);
+  if (!m) m = html.match(/"weblink_get"\s*:\s*\{\s*"url"\s*:\s*"([^"]+)"/);
+  if (!m) m = html.match(/"weblink_get"\s*:\s*\[\s*\{\s*"url"\s*:\s*"([^"]+)"/);
   return m ? m[1] : null;
 }
-function extractToken(text) {
-  var m = text.match(/"token"\s*:\s*"([^"]+)"/);
-  return m ? m[1] : null;
-}
-function extractDirectLinks(html) {
-  var out = [], re = /https?:\\?\/\\?\/[a-z0-9.-]+\.cloud\.mail\.ru[^"'\s<>]+key=[0-9a-f]{8,}/gi, m;
-  while ((m = re.exec(html)) !== null) out.push(m[0].replace(/\\u0026/g,"&").replace(/\\\//g,"/"));
-  return out.slice(0, 5);
-}
 
-// ---------- Получение прямой ссылки ----------
-var cache = {};
-async function resolveDirect(v) {
-  if (cache[v.num] && cache[v.num].length) return cache[v.num];
+const CACHE = {}; // кеш: publicUrl -> прямая ссылка
 
-  var pubUrl = "https://cloud.mail.ru/public/" + v.web;
-  var page = await proxiedFetch(pubUrl, "страница Облака");
-  log("info", "Ищем адрес CDN и ключ в странице");
-  var cdn = extractCdn(page);
-  var weblink = extractWeblink(page) || v.web;
-  if (cdn) log("ok", "CDN найден: " + cdn); else log("bad", "CDN в странице не найден");
-  if (weblink) log("ok", "weblink: " + weblink);
+async function resolveDirect(publicUrl){
+  if (CACHE[publicUrl]) { d('[Кеш] Прямая ссылка уже найдена ранее — играем сразу', 'ok'); return CACHE[publicUrl]; }
 
-  var token = null;
-  try {
-    var tokText = await proxiedFetch("https://cloud.mail.ru/api/v2/tokens/download", "токен");
-    token = extractToken(tokText);
-    if (token) log("ok", "Ключ получен: " + token.slice(0,10) + "…"); else log("bad", "Ключ в ответе не найден");
-  } catch(e) { log("bad", "Токен не получен: " + e.message); }
+  // Шаг 1: страница публичной ссылки -> адрес CDN (weblink_get)
+  const page = await fetchThroughProxies(publicUrl, 'Страница Облака');
+  if (!page) return null;
 
-  var cands = [];
-  var enc = encodeURIComponent(v.file);
-  if (cdn && token) cands.push(cdn + "/" + weblink + "?key=" + token);
-  if (cdn && token && v.file) cands.push(cdn + "/" + weblink + "/" + enc + "?key=" + token);
-  if (cdn) cands.push(cdn + "/" + weblink);
-  if (cdn && v.file) cands.push(cdn + "/" + weblink + "/" + enc);
-  cands = cands.concat(extractDirectLinks(page));
+  const weblinkGet = extractWeblinkGet(page);
+  if (weblinkGet){
+    d('[OK] Адрес CDN найден: ' + weblinkGet, 'ok');
+  } else {
+    d('[!] Адрес CDN в странице не найден (возможно, Облако отдало форму входа)', 'bad');
+  }
 
-  if (!cands.length) throw new Error("не удалось собрать ни одной прямой ссылки");
-  log("info", "Кандидатов на прямую ссылку: " + cands.length);
-  cache[v.num] = cands;
-  return cands;
-}
+  // Шаг 2: ключ скачивания
+  let key = null;
+  const tok = await fetchThroughProxies('https://cloud.mail.ru/api/v2/tokens/download', 'Ключ скачивания');
+  if (tok){
+    try{
+      const j = JSON.parse(tok);
+      key = j.key || (j.body && j.body.key);
+    }catch(e){}
+    if (!key){
+      const m = tok.match(/"key"\s*:\s*"([^"]+)"/);
+      if (m) key = m[1];
+    }
+  }
+  if (key) d('[OK] Ключ получен: ' + key.slice(0,6) + '…', 'ok');
+  else     d('[!] Ключ не получен — пробуем ссылку без ключа', 'mut');
 
-// ---------- Проверка и запуск ----------
-function testUrl(url) {
-  return new Promise(function(resolve, reject) {
-    var t = document.createElement("video");
-    t.preload = "metadata"; t.muted = true;
-    var done = false;
-    var to = setTimeout(function(){ if(!done){ done=true; reject(new Error("таймаут проверки")); } }, 12000);
-    t.onloadedmetadata = function(){ if(!done){ done=true; clearTimeout(to); resolve(t.videoDuration); } };
-    t.onerror = function(){ if(!done){ done=true; clearTimeout(to); reject(new Error("плеер отверг ссылку")); } };
-    t.src = url;
-  });
+  // Шаг 3: собираем прямую ссылку
+  if (weblinkGet){
+    const path = publicUrl.replace(/^.*cloud\.mail\.ru\/public\//, '');
+    const direct = weblinkGet.replace(/\/+$/,'') + '/' + path + (key ? '?key=' + key : '');
+    d('[OK] Собрана прямая ссылка: ' + direct, 'ok');
+    CACHE[publicUrl] = direct;
+    return direct;
+  }
+  return null;
 }
 
-var current = null;
-async function play(v) {
-  document.querySelectorAll(".item").forEach(function(el){ el.classList.remove("playing"); });
-  log("muted", "———— Урок " + v.num + " «" + v.title + "» ——————");
-  if (location.protocol === "file:") {
-    log("bad", "Страница открыта с диска (file://). Браузер блокирует внешние запросы,");
-    log("bad", "хитрость в этом режиме НЕ работает. Нужен сайт или локальный сервер.");
+/* ---------- плеер ---------- */
+const playerBox = document.getElementById('playerBox');
+const player = document.getElementById('player');
+
+async function play(lesson, el){
+  document.querySelectorAll('.lesson').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  playerBox.style.display = 'block';
+  d('———— ' + lesson.name + ' ——————', 'mut');
+  if (!lesson.url){
+    d('[ПУСТО] Для этого урока ещё не вписана ссылка из Облака — откройте файл и заполните LESSONS', 'bad');
     return;
   }
-  try {
-    var cands = await resolveDirect(v);
-    var video = document.getElementById("v");
-    for (var i = 0; i < cands.length; i++) {
-      log("info", "Проверяем ссылку " + (i+1) + ": " + cands[i].slice(0, 80) + "…");
-      try {
-        await testUrl(cands[i]);
-        log("ok", "Ссылка живая — запускаем!");
-        document.querySelector(".player").style.display = "block";
-        video.src = cands[i];
-        video.play().catch(function(){});
-        v.el.classList.add("playing");
-        document.querySelector(".player").scrollIntoView({behavior:"smooth"});
-        return;
-      } catch(e) { log("bad", e.message); }
-    }
-    log("bad", "Прямая ссылка так и не заработала. Откройте видео в Облаке:");
-    log("info", "https://cloud.mail.ru/public/" + v.web);
-  } catch(e) {
-    log("bad", "Итог: " + e.message);
-    log("info", "Запасной путь: https://cloud.mail.ru/public/" + v.web);
+  const direct = await resolveDirect(lesson.url);
+  if (direct){
+    player.onerror = () => d('[!] Плеер не смог прочитать прямую ссылку — смотрите ссылку «открыть в Облаке» ниже', 'bad');
+    player.src = direct;
+    player.play().catch(()=>{});
+  } else {
+    d('[ИТОГ] Прямую ссылку получить не удалось. Запасной план — открыть в Облаке:', 'bad');
   }
+  const fallback = document.createElement('span');
+  fallback.className = 'dopen';
+  fallback.innerHTML = '<a href="' + lesson.url + '" target="_blank">открыть в Облаке</a>';
+  dlog.appendChild(fallback);
 }
 
-// ---------- Список ----------
-VIDEOS.forEach(function(v) {
-  var d = document.createElement("div");
-  d.className = "item";
-  d.innerHTML = '<span class="num">' + v.num + '</span>' + v.title + '<span class="st">нажмите, чтобы смотреть</span>';
-  v.el = d;
-  d.onclick = function(){ play(v); };
-  document.getElementById("list").appendChild(d);
+/* ---------- список уроков ---------- */
+const box = document.getElementById('lessons');
+LESSONS.forEach((l, i) => {
+  const el = document.createElement('div');
+  el.className = 'lesson';
+  el.innerHTML = '<span class="n">' + String(i).padStart(2,'0') + '</span><span>' + l.name + '</span>';
+  el.onclick = () => play(l, el);
+  box.appendChild(el);
 });
-
-if (location.protocol === "file:") {
-  log("bad", "Страница открыта с диска (file://). Браузер блокирует все внешние");
-  log("bad", "запросы — поэтому хитрость в этом режиме НЕ работает в принципе.");
-  log("ok", "Лечение: локальный сервер (python -m http.server) или GitHub Pages.");
-} else {
-  log("ok", "Страница открыта с адреса " + location.protocol + "//" + location.host + " — можно проверять хитрость.");
-}
 </script>
 </body>
 </html>
