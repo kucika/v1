@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный Мозг — Психология и Поведение</title>
+<style>
+:root {
+  --bg: #f7f3f0;
+  --card: #ffffff;
+  --accent: #6b7fd7;
+  --text: #2c3e50;
+  --soft: #e8e4e0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(160deg, #f5eef8 0%, #fff8f0 100%);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+header {
+  text-align: center;
+  padding: 28px 16px 10px;
+}
+h1 { margin: 0; color: #5a6abf; font-weight: 600; }
+.subtitle { color: #7a8599; margin-top: 6px; font-size: 0.95em; }
+#container {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px auto;
+  aspect-ratio: 9/16;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(90,106,191,0.15);
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* ---- ИНТЕРАКТИВНЫЕ ТОЧКИ: настоящие DOM-элементы, видны в F12 ---- */
+.dot {
+  position: absolute;
+  width: 18px;              /* размер точки D = 18px, сдвиги кратны D */
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255,255,255,0.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.dot:hover, .dot.hovered {
+  transform: translate(-50%, -50%) scale(1.35);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.55), 0 4px 14px rgba(0,0,0,0.35);
+}
+.dot::after {                /* подпись отдела при наведении */
+  content: attr(data-name);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(44,62,80,0.92);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.dot:hover::after, .dot.hovered::after { opacity: 1; }
+#info-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card);
+  border-radius: 16px;
+  padding: 22px;
+  max-width: 92%;
+  width: 360px;
+  max-height: 75vh;
+  overflow-y: auto;
+  z-index: 200;
+  display: none;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  border: 1px solid #e0dce8;
+}
+#info-panel h2 { margin: 0 0 12px; color: var(--accent); }
+#close-btn {
+  position: absolute;
+  top: 8px; right: 10px;
+  background: none; border: none;
+  font-size: 26px; cursor: pointer; color: #999;
+}
+.sections {
+  max-width: 680px;
+  margin: 30px auto 40px;
+  padding: 0 16px;
+}
+.theme {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+.theme h2 {
+  margin: 0 0 16px;
+  color: #5a6abf;
+  font-size: 1.3em;
+  border-bottom: 2px solid #e8e4f0;
+  padding-bottom: 8px;
+}
+.region-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--soft);
+  border: none;
+  padding: 12px 16px;
+  margin: 6px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1em;
+  color: var(--text);
+  transition: all 0.2s;
+}
+.region-btn:hover { background: #ddd8e0; }
+.region-btn.active { background: #6b7fd7; color: white; }
+.dropdown-content {
+  display: none;
+  padding: 12px 16px;
+  background: #faf8fc;
+  border-radius: 10px;
+  margin: 4px 0 12px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+.dropdown-content.show { display: block; }
+.highlight { background: #fff3e0; padding: 8px; border-radius: 6px; margin-top: 8px; }
+#neurons-section {
+  text-align: center;
+  margin-top: 10px;
+}
+#neurons-section img {
+  max-width: 100%;
+  border-radius: 14px;
+  margin: 12px 0;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+.instructions {
+  text-align: center;
+  color: #8a94a6;
+  font-size: 0.9em;
+  margin: 8px 0 16px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Интерактивный Мозг</h1>
+  <div class="subtitle">• Наведите курсор на точку • Кликните для описания •</div>
+</header>
+
+<div id="container">
+  <canvas id="brainCanvas"></canvas>
+  <!-- точки создаются скриптом как DOM-элементы: в F12 видны как <div class="dot" id="dot-frontal" ...> -->
+</div>
+
+<div class="sections">
+  <div class="theme">
+    <h2>Упражнения и поведение при преобладании</h2>
+    <div id="exercises-buttons"></div>
+  </div>
+
+  <div class="theme">
+    <h2>Общение полов</h2>
+    <p style="margin-top:0; color:#666; font-size:0.95em;">Экспериментальные наблюдения: как преобладание отдела влияет на интимное общение. Выделен ключевой отдел, непосредственно связанный с половым размножением.</p>
+    <div id="sex-buttons"></div>
+  </div>
+
+
+</div>
+
+<div id="info-panel">
+  <button id="close-btn">&times;</button>
+  <h2 id="region-name"></h2>
+  <div id="region-desc"></div>
+</div>
+
+<script>
+const canvas = document.getElementById('brainCanvas');
+const ctx = canvas.getContext('2d');
+const container = document.getElementById('container');
+
+const DOT_SIZE = 18; // базовый размер точки D (px), сдвиги заданы в размерах точки
+
+function resizeCanvas() {
+  const rect = container.getBoundingClientRect();
+  canvas.width = rect.width * window.devicePixelRatio;
+  canvas.height = rect.height * window.devicePixelRatio;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  draw();
+  placeDots();
+}
+window.addEventListener('resize', resizeCanvas);
+
+const brainImg = new Image();
+brainImg.src = 'brain.jpg';
+
+/* Центр каждой области на рисунке (доли картинки) — точки ставятся по этим центрам.
+   Сдвиги указаны в размерах точки (dx, dy) — вправо/вниз положительные. */
+const regions = [
+  {
+    id: 'frontal',
+    name: 'Лобная доля',
+    color: '#64b5f6',
+    cx: 0.276, cy: 0.350,
+    shift: [0, 1],           // синяя: на 1 размер точки вниз
+    desc: 'Отвечает за планирование, принятие решений, произвольные движения, личность и производство речи. Центр исполнительных функций и самоконтроля.',
+    exercises: '1. Ежедневное планирование и постановка целей.<br>2. Стратегические игры (шахматы, го).<br>3. Практика осознанности и контроля импульсов.',
+    behavior: 'Решительность, организованность, лидерские качества. При сильном преобладании — склонность к контролю или импульсивности.',
+    sex: 'Склонны к структурированной интимности. Общение через планирование, контроль ритма и последовательности. Часто предпочитают направляющую роль.'
+  },
+  {
+    id: 'parietal',
+    name: 'Теменная доля',
+    color: '#81c784',
+    cx: 0.658, cy: 0.325,
+    shift: [0, 1],           // зелёная: на 1 размер точки вниз
+    desc: 'Обрабатывает сенсорную информацию (прикосновение, температура), пространственное восприятие и положение тела в пространстве.',
+    exercises: '1. Йога и балансовые упражнения.<br>2. Пространственные головоломки.<br>3. Танцы и координация движений.',
+    behavior: 'Высокая телесная осознанность, тактильность, хорошее чувство пространства.',
+    sex: 'Акцент на сенсорный контакт и телесную карту. Общение через точное позиционирование и тактильные сигналы.'
+  },
+  {
+    id: 'temporal',
+    name: 'Височная доля',
+    color: '#ffd54f',
+    cx: 0.366, cy: 0.555,
+    shift: [4, -3],          // жёлтая: на 4 размера вправо и на 3 размера вверх
+    desc: 'Отвечает за слух, формирование памяти, понимание языка и обработку эмоций.',
+    exercises: '1. Музыка (слушание и исполнение).<br>2. Изучение языков.<br>3. Тренировка памяти и рассказывание историй.',
+    behavior: 'Эмоциональность, коммуникабельность, сильная память и вербальная выразительность.',
+    sex: 'Эмоциональная и вербальная интимность. Общение через слова, воспоминания и эмоциональные сигналы.'
+  },
+  {
+    id: 'occipital',
+    name: 'Затылочная доля',
+    color: '#e57373',
+    cx: 0.712, cy: 0.330,
+    shift: [3, 5],           // красная: на 3 размера вправо и на 5 размеров вниз
+    desc: 'Основной центр обработки зрительной информации. Отвечает за восприятие образов и визуальных деталей.',
+    exercises: '1. Визуальные головоломки и искусство.<br>2. Рисование и визуализация.<br>3. Медитация с образами.',
+    behavior: 'Высокая визуальная чувствительность, внимание к деталям и эстетике.',
+    sex: 'Общение через зрительный контакт и визуальные стимулы. Важны образы и то, что партнёры видят.'
+  },
+  {
+    id: 'cerebellum',
+    name: 'Мозжечок',
+    color: '#ba68c8',
+    cx: 0.550, cy: 0.710,
+    shift: [4, -5],          // фиолетовая: на 4 размера вправо и на 5 размеров вверх
+    desc: 'Координация движений, равновесие, мелкая моторика и некоторые когнитивные функции.',
+    exercises: '1. Тренировка баланса.<br>2. Жонглирование и координация.<br>3. Точные движения (музыка, каллиграфия).',
+    behavior: 'Грациозность, точность движений, хорошее чувство ритма.',
+    sex: 'Ритмичная и скоординированная физическая интимность. Синхронизация движений.'
+  },
+  {
+    id: 'brainstem',
+    name: 'Ствол мозга',
+    color: '#b06a3b',
+    cx: 0.410, cy: 0.800,
+    shift: [4, -5],          // коричневая: на 4 размера вправо и на 5 размеров вверх
+    desc: 'Жизненно важные функции: дыхание, сердцебиение, базовое возбуждение и выживание. Связан с инстинктами и физиологическими реакциями.',
+    exercises: '1. Дыхательные практики.<br>2. Медитация для вегетативной регуляции.<br>3. Кардио-тренировки.',
+    behavior: 'Инстинктивность, сильный базовый драйв и возбуждение.',
+    sex: '<strong>Ключевой отдел для полового размножения.</strong> Сильный базовый сексуальный драйв. Общение через примитивные физиологические сигналы возбуждения и телесную химию. Экспериментальное наблюдение: преобладание связано с прямой, инстинктивной сексуальной коммуникацией.'
+  }
+];
+
+/* ---- Рисуем ТОЛЬКО картинку мозга. Никаких цветных зон и полигоны. ---- */
+function draw() {
+  const w = canvas.width / window.devicePixelRatio;
+  const h = canvas.height / window.devicePixelRatio;
+  ctx.clearRect(0, 0, w, h);
+
+  if (!brainImg.complete || !brainImg.naturalWidth) return;
+
+  // Вращение отключено: картинка рисуется строго по центру, без сдвигов
+  const scale = Math.min(w / brainImg.width, h / brainImg.height) * 0.92;
+  const imgW = brainImg.width * scale;
+  const imgH = brainImg.height * scale;
+  const imgX = (w - imgW) / 2;
+  const imgY = (h - imgH) / 2;
+  ctx.drawImage(brainImg, imgX, imgY, imgW, imgH);
+}
+
+brainImg.onload = () => {
+  resizeCanvas();
+  buildButtons();
+};
+
+/* ---- Создание точек как реальных DOM-элементов поверх картинки ---- */
+function buildDots() {
+  regions.forEach(r => {
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    dot.id = 'dot-' + r.id;                 // видимый id в инспекторе (F12)
+    dot.dataset.name = r.name;
+    dot.dataset.region = r.id;
+    dot.style.background = r.color;
+    dot.title = r.name;
+    dot.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInfo(r.id);
+    });
+    container.appendChild(dot);
+  });
+  placeDots();
+}
+
+function placeDots() {
+  const rect = container.getBoundingClientRect();
+  const w = rect.width;
+  const h = rect.height;
+  if (!brainImg.complete || !brainImg.naturalWidth) return;
+
+  const scale = Math.min(w / brainImg.width, h / brainImg.height) * 0.92;
+  const imgW = brainImg.width * scale;
+  const imgH = brainImg.height * scale;
+  const imgX = (w - imgW) / 2;
+  const imgY = (h - imgH) / 2;
+
+  regions.forEach(r => {
+    const dot = document.getElementById('dot-' + r.id);
+    if (!dot) return;
+    const baseX = imgX + r.cx * imgW;
+    const baseY = imgY + r.cy * imgH;
+    const dx = r.shift[0] * DOT_SIZE;
+    const dy = r.shift[1] * DOT_SIZE;
+    dot.style.left = (baseX + dx) + 'px';
+    dot.style.top  = (baseY + dy) + 'px';
+  });
+}
+
+function openInfo(id) {
+  const r = regions.find(x => x.id === id);
+  if (!r) return;
+  document.getElementById('region-name').textContent = r.name;
+  document.getElementById('region-desc').innerHTML = r.desc;
+  document.getElementById('info-panel').style.display = 'block';
+}
+
+/* ---- Кнопки-справочники ---- */
+function buildButtons() {
+  const exDiv = document.getElementById('exercises-buttons');
+  const sexDiv = document.getElementById('sex-buttons');
+
+  regions.forEach(r => {
+    const btn1 = document.createElement('button');
+    btn1.className = 'region-btn';
+    btn1.textContent = r.name;
+    btn1.onclick = () => toggleDropdown(btn1, `ex-${r.id}`);
+    exDiv.appendChild(btn1);
+
+    const content1 = document.createElement('div');
+    content1.className = 'dropdown-content';
+    content1.id = `ex-${r.id}`;
+    content1.innerHTML = `<strong>Упражнения:</strong><br>${r.exercises}<br><br><strong>Поведение при преобладании:</strong><br>${r.behavior}`;
+    exDiv.appendChild(content1);
+
+    const btn2 = document.createElement('button');
+    btn2.className = 'region-btn';
+    btn2.textContent = r.name + (r.id === 'brainstem' ? ' ★' : '');
+    btn2.onclick = () => toggleDropdown(btn2, `sex-${r.id}`);
+    sexDiv.appendChild(btn2);
+
+    const content2 = document.createElement('div');
+    content2.className = 'dropdown-content';
+    content2.id = `sex-${r.id}`;
+    content2.innerHTML = r.sex;
+    if (r.id === 'brainstem') content2.classList.add('highlight');
+    sexDiv.appendChild(content2);
+  });
+}
+
+function toggleDropdown(btn, id) {
+  const el = document.getElementById(id);
+  const isOpen = el.classList.contains('show');
+  document.querySelectorAll('.dropdown-content').forEach(d => d.classList.remove('show'));
+  document.querySelectorAll('.region-btn').forEach(b => b.classList.remove('active'));
+  if (!isOpen) {
+    el.classList.add('show');
+    btn.classList.add('active');
+  }
+}
+
+document.getElementById('close-btn').onclick = () => {
+  document.getElementById('info-panel').style.display = 'none';
+};
+
+brainImg.addEventListener('load', () => { if (!document.querySelector('.dot')) buildDots(); });
+resizeCanvas();
+if (brainImg.complete && brainImg.naturalWidth) { buildButtons(); buildDots(); }
+</script>
+</body>
+</html>
