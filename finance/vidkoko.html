@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vidkoko — Видеокурсы</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(160deg, #10141f 0%, #1b2338 100%);
+    color: #eef1f8;
+    min-height: 100vh;
+    padding: 30px 16px 60px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 6px;
+    color: #ffd166;
+  }
+  .subtitle {
+    text-align: center;
+    color: #8fa0c2;
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  /* Плеер */
+  #player-box {
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    background: #0b0f18;
+    border: 1px solid #2b3a5e;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    display: none;
+  }
+  #player-box.open { display: block; }
+  #now-title {
+    font-size: 16px;
+    color: #ffd166;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  video {
+    width: 100%;
+    max-height: 60vh;
+    border-radius: 8px;
+    background: #000;
+    display: block;
+  }
+  #err-msg {
+    display: none;
+    text-align: center;
+    color: #ff7b7b;
+    padding: 10px;
+    font-size: 14px;
+  }
+  /* Список видео */
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #171e30;
+    border: 1px solid #2b3a5e;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .item:hover { background: #223052; transform: translateX(4px); }
+  .item.active { border-color: #ffd166; background: #26345c; }
+  .item .num {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #2b3a5e;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+    color: #ffd166;
+  }
+  .item .t { font-size: 16px; }
+  .item .play {
+    margin-left: auto;
+    color: #8fa0c2;
+    font-size: 13px;
+  }
+  .item.active .play { color: #ffd166; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📊 Видеоуроки</h1>
+  <p class="subtitle">Нажмите на название — видео откроется в плеере выше</p>
+
+  <!-- Плеер -->
+  <div id="player-box">
+    <div id="now-title"></div>
+    <video id="player" controls preload="metadata"></video>
+    <div id="err-msg">Файл видео не найден. Проверьте название файла в папке (например, 00.mp4).</div>
+  </div>
+
+  <!-- Список -->
+  <div id="list"></div>
+</div>
+
+<script>
+  const titles = [
+    "00. Основы финансовой грамотности",
+    "01. 40 лет",
+    "02. Схема 100 рублей",
+    "03. Язммент твой финанс навсегда",
+    "04. Как перестать терять деньги",
+    "05. Как выбрать акции",
+    "06. Как жить на дивиденды"
+  ];
+  // Расширения, которые плеер попробует по очереди
+  const exts = [".mp4", ".webm", ".mkv", ".mov", ".avi"];
+
+  const list = document.getElementById('list');
+  const playerBox = document.getElementById('player-box');
+  const player = document.getElementById('player');
+  const nowTitle = document.getElementById('now-title');
+  const errMsg = document.getElementById('err-msg');
+
+  titles.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'item';
+    const num = String(i).padStart(2, '0');
+    div.innerHTML = '<div class="num">' + num + '</div>' +
+                    '<div class="t">' + t + '</div>' +
+                    '<div class="play">▶ смотреть</div>';
+    div.onclick = () => playVideo(i, div);
+    list.appendChild(div);
+  });
+
+  let currentExtIndex = 0;
+  let currentNum = null;
+
+  function playVideo(i, div) {
+    document.querySelectorAll('.item').forEach(d => d.classList.remove('active'));
+    div.classList.add('active');
+    playerBox.classList.add('open');
+    nowTitle.textContent = titles[i];
+    currentNum = String(i).padStart(2, '0');
+    currentExtIndex = 0;
+    tryLoad();
+    playerBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function tryLoad() {
+    errMsg.style.display = 'none';
+    player.style.display = 'block';
+    player.src = currentNum + exts[currentExtIndex];
+    player.play().catch(() => {}); // без звука до взаимодействия пользователя это не сработает, но нажатие уже было
+  }
+
+  // Если файл с этим расширением не найден — пробуем следующее
+  player.addEventListener('error', () => {
+    currentExtIndex++;
+    if (currentExtIndex < exts.length) {
+      tryLoad();
+    } else {
+      errMsg.style.display = 'block';
+      player.style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
